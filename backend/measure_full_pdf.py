@@ -1,10 +1,13 @@
 """Read-only PDF coverage and shared budget. No API calls."""
 from pathlib import Path
-import json,sqlite3,collections
+import json,sqlite3,collections,argparse
 BASE=Path(__file__).resolve().parent
 if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--manifest',type=Path,default=BASE/'full_pdf_batch_500.json')
+    args=parser.parse_args()
     with sqlite3.connect('file:'+str(BASE/'local_state/archive.sqlite3')+'?mode=ro',uri=True) as db:
-        manifest=json.loads((BASE/'full_pdf_batch_500.json').read_text(encoding='utf-8'))
+        manifest=json.loads(args.manifest.read_text(encoding='utf-8'))
         pages=complete=partial=0
         for f in manifest['files']:
             units=list(db.execute('select unit_key,result from research_units where sha256=?',(f['sha'],)))

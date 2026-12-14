@@ -10,13 +10,13 @@ from urllib.parse import unquote, urlparse
 
 BASE = Path(__file__).resolve().parent
 CATALOG = BASE / 'source_catalog.json'
-RELEASES = {'5/8/26':'01','5/22/26':'02','6/12/26':'03','7/10/26':'04','8/7/26':'05','9/18/26':'06'}
+RELEASES = {'5/8/26':'01','5/22/26':'02','6/12/26':'03','7/10/26':'04','8/7/26':'05','9/18/26':'06','10/23/26':'07'}
 
 def slug(title):
     return re.sub('-+', '-', re.sub(r'[^A-Za-z0-9\-_]', '', re.sub(r'\s+', '-', title.strip())))
 
 def identity(text):
-    m = re.search(r'\b(?:DOW|DOD|FBI|NASA|CIA|DOS|LLE)-UAP-(?:PR|D)?0*([0-9]+)\b', text, re.I)
+    m = re.search(r'\b(?:DOW|DOD|FBI|NASA|CIA|DOS|LLE|DOE|EOP|USG|ODNI)-UAP-(?:PR|D)?0*([0-9]+)(?=$|[^A-Za-z0-9])', text, re.I)
     if not m: return None
     raw = m.group().upper()
     return re.sub(r'(?<=-)0+(?=\d)|(?<=[A-Z])0+(?=\d)', '', raw)
@@ -83,6 +83,46 @@ def save(records):
     temp=CATALOG.with_suffix('.tmp')
     temp.write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding='utf-8')
     temp.replace(CATALOG)
+
+def merge_observed_release(observed, release, archive_path, records=None):
+    """Add browser-observed official records without replacing older releases.
+
+    Observations contain only rendered modal facts, text and the actual URL.
+    A download URL is intentionally left blank unless separately verified.
+    """
+    import copy
+    records=copy.deepcopy(load() if records is None else records)
+    previous={r['source_id']:r for r in records}
+    local=[p for p in Path(archive_path).rglob('*.pdf') if '__MACOSX' not in p.parts and not p.name.startswith('.')]
+    seen=set()
+    for observation in observed:
+        title=observation['title'].strip(); facts=observation['facts']
+        url=observation['source_url']; parsed=urlparse(url)
+        if (not safe_url(url) or parsed.hostname not in {'www.war.gov','war.gov'}
+            or parsed.path != f'/UFO/release/{release}/' or not parsed.fragment
+            or not re.search(rf'\bRelease {re.escape(release)}$',facts['Release'],re.I)
+            or title != facts['Asset File Name']):
+            raise ValueError('Official source identity or release mismatch')
+        sid=parsed.fragment
+        if sid in seen:raise ValueError('Duplicate observed source')
+        seen.add(sid)
+        old=previous.get(sid)
+        if old:
+            if old['asset_file_name']!=title or old['description_en']!=observation['description']:
+                raise ValueError('Existing source changed; manual review required')
+            continue
+        candidate={'source_id':sid,'asset_file_name':title,'row_title':title,'source_url':url,
+            'download_url':'','download_filename':'','release':release,'release_date':facts['Release'].split(' - ')[0],
+            'agency':facts['Agency'],'incident_date':facts['Incident Date'],'incident_location':facts['Incident Location'],
+            'document_type':facts['Document Type'].strip().lstrip('.').upper(),'virin':facts.get('VIRIN',''),
+            'video_id':'','description_en':observation['description'],'related_ids':[],'local_filenames':[],
+            'provenance':{'url':url,'retrieved_at':'2026-11-07','method':'rendered official record modal'},
+            'content_hash':hashlib.sha256((title+observation['description']+facts['Incident Date']+facts['Incident Location']).encode()).hexdigest()}
+        matches=[p.name for p in local if identity(p.name) and identity(p.name)==identity(title)]
+        if len(matches)!=1:raise ValueError('Local identity is missing or ambiguous: '+title)
+        candidate['local_filenames']=matches
+        records.append(candidate)
+    return records
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('csv');p.add_argument('--archive',default=BASE/'incoming_data');args=p.parse_args()

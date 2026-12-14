@@ -62,10 +62,12 @@ def translate(db_path, rows):
             raise RuntimeError(type(exc).__name__+'; details retained in private ledger') from None
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--workers',type=int,default=3);p.add_argument('--limit',type=int,default=0);args=p.parse_args()
-    records=sources.load(); todo=[r for r in records if not r.get('translation')]
-    todo.sort(key=lambda r:r['release']!='06')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--workers',type=int,default=3);p.add_argument('--limit',type=int,default=0);p.add_argument('--run',action='store_true');args=p.parse_args()
+    records=sources.load(); todo=[r for r in records if not r.get('translation') or r.get('translation_status')=='summary_only']
+    todo.sort(key=lambda r:r['release']!='07')
     if args.limit: todo=todo[:args.limit]
+    if not args.run:
+        print(json.dumps({'status':'planned_only','pending_descriptions':len(todo),'api_calls':0,'notice':'Paid translation requires --run and a separately approved budget.'}));return
     batches=[];batch=[];size=0
     for r in todo:
         n=len(r['description_en'])+len(r['asset_file_name'])

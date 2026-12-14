@@ -74,8 +74,9 @@ def audit(db, manifest):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=BASE/'local_state/pdf-results-audit.json')
+    parser.add_argument('--manifest', type=Path, default=BASE/'full_pdf_batch_500.json')
     args = parser.parse_args()
-    manifest = json.loads((BASE/'full_pdf_batch_500.json').read_text(encoding='utf-8'))
+    manifest = json.loads(args.manifest.read_text(encoding='utf-8'))
     with sqlite3.connect('file:'+str(BASE/'local_state/archive.sqlite3')+'?mode=ro', uri=True) as db:
         db.execute('BEGIN')
         report = audit(db, manifest)

@@ -81,7 +81,8 @@ def export(video_path=None):
     for p in [sources.BASE/'file_to_asset_mapping.json',sources.BASE.parent/'frontend/app/file_to_asset_mapping.json']:
         p.write_text(json.dumps(mapping,ensure_ascii=False,indent=2),encoding='utf-8')
     report={'records':len(records),'release_counts':dict(Counter(r['release'] for r in records)),
-      'translated_descriptions':sum(bool(r.get('translation')) for r in records),'local_files':len(files),
+      'translated_descriptions':sum(bool(r.get('translation')) and r.get('translation_status')!='summary_only' for r in records),
+      'summary_only_descriptions':sum(r.get('translation_status')=='summary_only' for r in records),'local_files':len(files),
       'matched_records':sum(bool(r['local_filenames']) for r in records),'unmatched_files':unmatched,
       'release06_unmatched':[r['asset_file_name'] for r in records if r['release']=='06' and not r['local_filenames']],
       'budget':budget}

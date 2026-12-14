@@ -9,6 +9,27 @@ def record(title,filename,kind='PDF'):
     return {'asset_file_name':title,'download_filename':filename,'document_type':kind,'local_filenames':[]}
 
 class SourceTests(unittest.TestCase):
+    def test_additional_agencies_have_distinct_identifiers(self):
+        self.assertEqual(source.identity('EOP-UAP-D002-Memo.pdf'),'EOP-UAP-D2')
+        self.assertEqual(source.identity('DOW-UAP-D177_Unresolved.pdf'),'DOW-UAP-D177')
+        self.assertNotEqual(source.identity('EOP-UAP-D002'),source.identity('USG-UAP-D002'))
+
+    def test_observed_release_import_is_additive_and_idempotent(self):
+        from unittest.mock import patch
+        directory='fixture'
+        with patch.object(Path,'rglob',return_value=[Path(directory,'EOP-UAP-D002-Memo.pdf')]):
+            row={'title':'EOP-UAP-D002, Memo','description':'Official description',
+                 'source_url':'https://www.war.gov/UFO/release/07/#EOP-UAP-D002-Memo',
+                 'facts':{'Release':'10/23/2026 - Release 07','Asset File Name':'EOP-UAP-D002, Memo',
+                          'Agency':'EOP','Incident Date':'1963','Incident Location':'Washington','Document Type':'.pdf'}}
+            old={'source_id':'previous','asset_file_name':'previous','description_en':'unchanged'}
+            merged=source.merge_observed_release([row],'07',directory,[old])
+            self.assertEqual(merged[0],old)
+            self.assertEqual(merged[1]['local_filenames'],['EOP-UAP-D002-Memo.pdf'])
+            self.assertEqual(source.merge_observed_release([row],'07',directory,merged),merged)
+            row['source_url']='https://attacker.test/UFO/release/07/#x'
+            with self.assertRaises(ValueError):source.merge_observed_release([row],'07',directory,[old])
+
     def test_pdf_link_on_related_video_is_not_a_pdf_identity(self):
         pdf=record('DOW-UAP-D010, Mission Report','report.pdf')
         video=record('DOW-UAP-PR019, Recording','report.pdf','VID')

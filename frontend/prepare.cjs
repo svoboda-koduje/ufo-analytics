@@ -1,3 +1,11 @@
+if (
+  process.env.NEXT_PUBLIC_SUPABASE_URL &&
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&
+  process.env.npm_lifecycle_event === "prebuild"
+) {
+  console.log("Using public Supabase archive");
+  process.exit(0);
+}
 const fs = require("fs"),
   assert = require("assert"),
   data = require("./app/source_catalog.json");

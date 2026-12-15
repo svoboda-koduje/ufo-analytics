@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { fold, read } from "./data";
+import { base, key, fold, read } from "./data";
 export const prose = (u: any) =>
   u.parts
     .map((p) =>
@@ -35,7 +35,7 @@ function highlight(t: string, q: string) {
 }
 export default function Reader({ a, s, set, r }: any) {
   const n = a.units,
-    page = Math.min(n, Math.max(1, Number(s.page) || 1)),
+    page = Math.min(n, Math.max(1, Math.trunc(Number(s.page)) || 1)),
     block = Math.floor((page - 1) / 10);
   const [data, load] = useState<any[]>([]),
     [hits, found] = useState<number[]>([]),
@@ -84,15 +84,34 @@ export default function Reader({ a, s, set, r }: any) {
       if (!s.find) return;
       try {
         const result = [];
-        for (const b of blocks) {
-          if (!ok) return;
-          const d = await get(b);
-          d.forEach((u, i) => {
-            for (let j = 1; j < fold(prose(u)).split(fold(s.find)).length; j++)
-              result.push(b * 10 + i + 1);
+        if (base) {
+          const response = await fetch(base + "/rest/v1/rpc/archive_hits", {
+            method: "POST",
+            headers: { apikey: key!, "Content-Type": "application/json" },
+            body: JSON.stringify({ asset: a.sha256, term: s.find }),
           });
+          if (!response.ok) throw Error();
+          for (const [p, n] of await response.json()) {
+            for (let j = 0; j < n; j++) result.push(p);
+          }
+        } else
+          for (const b of blocks) {
+            if (!ok) return;
+            const d = await get(b);
+            d.forEach((u, i) => {
+              for (
+                let j = 1;
+                j < fold(prose(u)).split(fold(s.find)).length;
+                j++
+              )
+                result.push(b * 10 + i + 1);
+            });
+          }
+        if (ok) {
+          found(result);
+          if (result.length && !s.hit && !result.includes(page))
+            set({ page: result[0], hit: 0 });
         }
-        if (ok) found(result);
       } catch {
         if (ok) error(true);
       } finally {
@@ -126,52 +145,55 @@ export default function Reader({ a, s, set, r }: any) {
   }, [hit, data, hits, page]);
   return (
     <>
-      <div className="row wrap">
-        <input
-          placeholder="Hledat v rozboru"
-          value={s.find || ""}
-          onChange={(e) => set({ find: e.target.value, hit: 0 })}
-        />
-        {busy ? (
-          "…"
-        ) : hits.length ? (
-          <>
-            <button onClick={() => step(-1)}>↑</button>
-            {hit + 1}/{hits.length}
-            <button onClick={() => step(1)}>↓</button>
-          </>
-        ) : (
-          "0"
-        )}
-        <button onClick={() => go(page - 1)}>←</button>
-        <input
-          aria-label="Strana"
-          type="number"
-          value={page}
-          onChange={(e) => go(+e.target.value)}
-        />{" "}
-        / {n}
-        <button onClick={() => go(page + 1)}>→</button>
-        <label>
+      <div className="reader-tools">
+        <div className="row wrap">
           <input
-            type="checkbox"
-            checked={hide}
-            onChange={() => toggle(!hide)}
+            maxLength={250}
+            placeholder="Hledat v rozboru"
+            value={s.find || ""}
+            onChange={(e) => set({ find: e.target.value, hit: 0 })}
+          />
+          {busy ? (
+            "…"
+          ) : hits.length ? (
+            <>
+              <button onClick={() => step(-1)}>↑</button>
+              {hit + 1}/{hits.length}
+              <button onClick={() => step(1)}>↓</button>
+            </>
+          ) : (
+            "0"
+          )}
+          <button onClick={() => go(page - 1)}>←</button>
+          <input
+            aria-label="Strana"
+            type="number"
+            value={page}
+            onChange={(e) => go(+e.target.value)}
           />{" "}
-          Jen čitelné
-        </label>
-      </div>
-      <div className="row">
-        {blocks.map((b) => (
-          <button
-            key={b}
-            aria-pressed={block === b}
-            onClick={() => go(b * 10 + 1)}
-          >
-            {hits.some((h) => Math.floor((h - 1) / 10) === b) && "● "}
-            {b * 10 + 1}–{Math.min(n, b * 10 + 10)}
-          </button>
-        ))}
+          / {n}
+          <button onClick={() => go(page + 1)}>→</button>
+          <label>
+            <input
+              type="checkbox"
+              checked={hide}
+              onChange={() => toggle(!hide)}
+            />{" "}
+            Jen čitelné
+          </label>
+        </div>
+        <div className="row">
+          {blocks.map((b) => (
+            <button
+              key={b}
+              aria-pressed={block === b}
+              onClick={() => go(b * 10 + 1)}
+            >
+              {hits.some((h) => Math.floor((h - 1) / 10) === b) && "● "}
+              {b * 10 + 1}–{Math.min(n, b * 10 + 10)}
+            </button>
+          ))}
+        </div>
       </div>
       {err ? (
         "Chyba načtení rozboru"
@@ -189,7 +211,7 @@ export default function Reader({ a, s, set, r }: any) {
               <article
                 ref={v.measureElement}
                 data-index={x.index}
-                key={x.key}
+                key={u.unit_key}
                 style={{
                   position: "absolute",
                   top: 0,

@@ -2,8 +2,10 @@
 import React, { useEffect, useState, useRef } from "react";
 import { base, key, read, fold, kinds, types } from "./data";
 import { Parallel, Photo } from "./Parallel";
+import Guide, { Cover } from "./Guide";
 import Reader from "./Reader";
 import dynamic from "next/dynamic";
+const Locator = dynamic(() => import("./Locator"), { ssr: false });
 const Atlas = dynamic(() => import("./Atlas"), { ssr: false });
 import { Drawer } from "vaul";
 const modes = { split: "Badatelna", grid: "Mřížka", table: "Tabulka" },
@@ -30,7 +32,7 @@ function Detail({ x, s, set, rows, open, back, en }: any) {
     [lock, toggle] = useState(true);
   useEffect(() => {
     read("d" + x.i)
-      .then(L)
+      .then((v) => L(v.source_id === x.id ? v : false))
       .catch(() => L(false));
   }, [x.i]);
   if (r === false) return <button onClick={back}>Chyba načtení · Zpět</button>;
@@ -60,12 +62,14 @@ function Detail({ x, s, set, rows, open, back, en }: any) {
           </a>
         )}
         {x.wayback_url && <a href={x.wayback_url}>Archiv ↗</a>}
-        <button onClick={() => copy(location.href)}>Sdílet odkaz</button>
+        <button onClick={() => copy(location.href)}>
+          {en ? "Share link" : "Sdílet odkaz"}
+        </button>
       </div>
       <div className="row tabs">
         {[
-          "Přehled a metadata",
-          "Rozbor (" + (a?.units || 0) + ")",
+          en ? "Overview" : "Přehled a metadata",
+          (en ? "Analysis (" : "Rozbor (") + (a?.units || 0) + ")",
           "Paralelní EN / CZ",
         ].map((l, i) => {
           const t = ["overview", "analysis", "parallel"][i];
@@ -121,6 +125,7 @@ function Detail({ x, s, set, rows, open, back, en }: any) {
             · {x.date}　/　{x.place}　/　{x.type}　/　AARO ·{" "}
             {x.status || "neuvedeno"}
           </p>
+          <Locator country={x.country} en={en} />
           {x.thumbnail_url && <Photo x={x} />}
           <h3>
             {en ? "Publisher description" : "Popis vydavatele · český překlad"}
@@ -212,7 +217,7 @@ export default function App() {
       "/?" + new URLSearchParams(next),
     );
     S(next);
-    N(60);
+    if (!("doc" in p || "tab" in p || "page" in p || "find" in p)) N(60);
   }
   const [matches, M] = useState<string[]>([]),
     [counts, K] = useState<any[]>([]);
@@ -266,23 +271,54 @@ export default function App() {
     { status: "komentář" },
     { release: latest },
   ];
+  const lang = (cz, english) => (en ? english : cz);
+  const topicNames = en
+    ? [
+        "Direct reports",
+        "Videos and images",
+        "Blue Book",
+        "AAWSAP / DIRD",
+        "Outside the US",
+        "AARO comments",
+        "Latest release",
+      ]
+    : topics;
+  const modeNames = en
+    ? { split: "Reader", grid: "Grid", table: "Table" }
+    : modes;
   const apply = (i) =>
     set({ view: local ? view : "split", ...presets[i], topic: i + 1 }, true);
-  const labels = {
-    kind: "Povaha",
-    type: "Médium",
-    start: "Od",
-    end: "Do",
-    country: "Země",
-    release: "Várka",
-    agency: "Agentura",
-    analysis: "Rozbor",
-    dateKind: "Význam data",
-    fromTime: "Čas od",
-    toTime: "Čas do",
-    status: "AARO",
-    q: "Hledání",
-  };
+  const labels = en
+    ? {
+        kind: "Category",
+        type: "Media",
+        start: "From",
+        end: "To",
+        country: "Country",
+        release: "Release",
+        agency: "Agency",
+        analysis: "Analysis",
+        dateKind: "Date meaning",
+        fromTime: "Time from",
+        toTime: "Time to",
+        status: "AARO",
+        q: "Search",
+      }
+    : {
+        kind: "Povaha",
+        type: "Médium",
+        start: "Od",
+        end: "Do",
+        country: "Země",
+        release: "Várka",
+        agency: "Agentura",
+        analysis: "Rozbor",
+        dateKind: "Význam data",
+        fromTime: "Čas od",
+        toTime: "Čas do",
+        status: "AARO",
+        q: "Hledání",
+      };
   const active = Object.keys(labels).filter((k) => s[k]);
   const select = (k, options) => (
     <select
@@ -323,7 +359,7 @@ export default function App() {
       {select("dateKind", uniq(rows, "dateKind"))}
       {input("fromTime", "time")}
       {input("toTime", "time")}
-      {select("status", ["komentář", "Resolved", "Unresolved"])}
+      {select("status", ["komentář", ...uniq(rows, "status")])}
     </>
   );
   const pool = rows.filter(
@@ -358,15 +394,26 @@ export default function App() {
   if (s.sort)
     list.sort(
       (a, b) =>
-        String(a[s.sort]).localeCompare(String(b[s.sort]), "cs", {
-          numeric: true,
-        }) * (s.desc ? -1 : 1),
+        String(
+          s.sort === "date" ? (a.years[0] ?? 9999) : a[s.sort],
+        ).localeCompare(
+          String(s.sort === "date" ? (b.years[0] ?? 9999) : b[s.sort]),
+          "cs",
+          {
+            numeric: true,
+          },
+        ) * (s.desc ? -1 : 1),
     );
-  const x =
-    rows.find((r) => s.doc && (r.id === s.doc || r.code === s.doc)) || list[0];
+  const x = s.doc
+    ? rows.find((r) => r.id === s.doc || r.code === s.doc)
+    : list[0];
   const open = (y) =>
     set({
-      doc: y.id,
+      doc:
+        rows.filter((z) => z.code === y.code).length === 1 &&
+        /^[A-Z0-9-]+$/.test(y.code)
+          ? y.code
+          : y.id,
       view: view === "map" ? view : "split",
       from: view === "split" ? s.from : view,
       tab: null,
@@ -389,11 +436,16 @@ export default function App() {
     if (modes[v]) localStorage.view = v;
     set({ view: v, doc: null, from: null, tab: null, page: null });
   };
-  const detail = x && (
+  const detail = !x ? (
+    <button onClick={back}>Spis se nepodařilo najít · Zpět</button>
+  ) : (
     <section key={x.id} className="detail">
       <Detail {...{ x, s, set, rows, open, back, en }} />
     </section>
   );
+  useEffect(() => {
+    document.documentElement.lang = en ? "en" : "cs";
+  }, [en]);
   const cards = list.slice(0, limit).map((y) => (
     <button
       key={y.id}
@@ -432,10 +484,20 @@ export default function App() {
     <main className={theme}>
       <header className="row">
         <h1>
-          UAP <span>· Český archiv pramenů</span>
+          UAP{" "}
+          <span>· {lang("Český archiv pramenů", "Czech source archive")}</span>
         </h1>
         <nav>
-          {Object.entries({ split: "Badatelna", ...views }).map(([v, l]) => (
+          {Object.entries(
+            en
+              ? {
+                  split: "Archive",
+                  map: "World map",
+                  timeline: "Timeline",
+                  stats: "Statistics",
+                }
+              : { split: "Badatelna", ...views },
+          ).map(([v, l]) => (
             <button
               key={v}
               aria-pressed={v === "split" ? local : view === v}
@@ -466,13 +528,18 @@ export default function App() {
         >
           ◐
         </button>
-        <button onClick={() => help.current.showModal()}>? Jak bádat</button>
+        <button onClick={() => help.current.showModal()}>
+          ? {lang("Jak bádat", "Research guide")}
+        </button>
       </header>
       <div className="row pills">
         {first && (
           <>
             <button onClick={() => help.current.showModal()}>
-              Poprvé v archivu? 1min průvodce
+              {lang(
+                "Poprvé v archivu? 1min průvodce",
+                "New here? One-minute guide",
+              )}
             </button>
             <button
               onClick={() => {
@@ -484,7 +551,7 @@ export default function App() {
             </button>
           </>
         )}
-        {topics.map((l, i) => (
+        {topicNames.map((l, i) => (
           <button
             key={i}
             aria-pressed={+s.topic === i + 1}
@@ -493,18 +560,26 @@ export default function App() {
             {l}
           </button>
         ))}
-        <button onClick={() => set({}, true)}>Vyčistit téma</button>
+        <button onClick={() => set({}, true)}>
+          {lang("Vyčistit téma", "Clear topic")}
+        </button>
       </div>
       <div className="row bar">
         <input
           type="search"
-          placeholder="Hledat název, kód nebo místo…"
+          aria-label={lang("Hledat", "Search")}
+          placeholder={lang(
+            "Hledat název, popis, kód nebo místo…",
+            "Search title, description, ID or place…",
+          )}
           value={s.q || ""}
           onChange={(e) => set({ q: e.target.value })}
         />
         <div className="desktop">{primary}</div>
-        <button onClick={() => D(true)}>+ Filtry ({active.length || 6})</button>
-        {Object.entries(modes).map(([v, l]) => (
+        <button onClick={() => D(true)}>
+          + {lang("Filtry", "Filters")} ({active.length || 6})
+        </button>
+        {Object.entries(modeNames).map(([v, l]) => (
           <button
             className="desktop"
             key={v}
@@ -522,7 +597,7 @@ export default function App() {
             aria-pressed={(s.type || "") === t}
             onClick={() => set({ type: t })}
           >
-            {t || "Vše"} (
+            {t || lang("Vše", "All")} (
             {t ? pool.filter((y) => y.type === t).length : pool.length})
           </button>
         ))}
@@ -531,13 +606,15 @@ export default function App() {
             {labels[k]} · {s[k]} ×
           </button>
         ))}
-        <button onClick={() => set({}, true)}>Zrušit filtry</button>
+        <button onClick={() => set({}, true)}>
+          {lang("Zrušit filtry", "Reset")}
+        </button>
         <b>{list.length} spisů</b>
       </div>
       <div className="work">
         {s.topic && (
           <button onClick={() => set({ topic: null })}>
-            {topics[s.topic - 1]} ·{" "}
+            {topicNames[s.topic - 1]} ·{" "}
             {
               [
                 "Zkuste zúžit zemi",
@@ -560,7 +637,18 @@ export default function App() {
           <div className="skeleton" />
         ) : !local ? (
           <>
-            <Atlas {...{ view, list, s, set, theme, open }} />
+            <Atlas
+              {...{
+                view,
+                list,
+                s,
+                set,
+                theme,
+                open,
+                en,
+                counts: active.length ? [] : counts,
+              }}
+            />
             {view === "map" && s.doc && (
               <MapDetail back={back}>{detail}</MapDetail>
             )}
@@ -619,7 +707,7 @@ export default function App() {
           <Drawer.Overlay className="veil" />
           <Drawer.Content className={"sheet " + theme}>
             <Drawer.Title>Filtry</Drawer.Title>
-            {Object.entries(modes).map(([v, l]) => (
+            {Object.entries(modeNames).map(([v, l]) => (
               <button
                 key={v}
                 onClick={() => {
@@ -640,32 +728,7 @@ export default function App() {
       </Drawer.Root>
       <dialog ref={help}>
         <button onClick={() => help.current.close()}>Zavřít ×</button>
-        <h2>Jak bádat</h2>
-        <p>war.gov → Překlad katalogu → Rozbor AI → Ověření v originálu</p>
-        Originální média zůstávají u vydavatele.
-        <article>
-          ① Várka a formát　② Odkaz na originál
-          <p>③ Odlište hodnocení AARO od strojového rozboru.</p>④ Související
-          materiály
-        </article>
-        <p>
-          Studie z roku 2008 může popisovat rok 1952. Čas se uvádí bez převodu
-          pásem. Spis může zahrnovat více pozorování.
-        </p>
-        {Object.entries({
-          UAP: "Neidentifikované anomální jevy",
-          AARO: "Úřad pro řešení anomálií ve všech doménách",
-          AAWSAP: "Výzkum pokročilých leteckých systémů",
-          DIRD: "Výzkumný referenční dokument",
-          PURSUE: "Program zveřejňování spisů",
-          "DoW / DoD": "Ministerstvo války / obrany USA",
-          "Blue Book": "Projekt Modrá kniha",
-          Release: "Várka",
-        }).map(([k, v]) => (
-          <p key={k}>
-            <b>{k}</b> · {v}
-          </p>
-        ))}
+        <Guide en={en} />
       </dialog>
     </main>
   );
@@ -689,18 +752,14 @@ function Preview({ y }: any) {
           alt=""
         />
       ) : (
-        <code>
-          {y.type}
-          <br />
-          {y.code.slice(0, 24)}
-        </code>
+        <Cover y={y} />
       )}
       <small>
         {["◎", "◇", "▤", "◷", "○"][Object.keys(kinds).indexOf(y.kind)]}{" "}
         {kinds[y.kind]}
       </small>
       <b>R{y.release}</b>
-      {y.type === "VID" && <i>▶</i>}
+      {y.thumbnail_url && y.type === "VID" && <i>▶</i>}
       <em>
         {y.type === "PDF"
           ? y.count + " s."

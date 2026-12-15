@@ -549,3 +549,119 @@ dialog {
 .mapdrawer .detail > .row:first-child {
   top: 0;
 }
+.cover {
+  display: grid;
+  place-items: center;
+  gap: 7px;
+}
+.cover code {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #c5d6e8;
+}
+.split .cover svg {
+  width: 34px;
+  height: 34px;
+}
+.split .cover code {
+  display: none;
+}
+.guide svg {
+  width: 100%;
+}
+.guide dl {
+  display: grid;
+  grid-template-columns: 115px 1fr;
+}
+.guide dt {
+  color: var(--accent);
+  font-weight: 600;
+}
+.guide dd {
+  margin: 0 0 8px;
+}
+.grid .preview small,
+.grid .preview b {
+  background: #0b1120ed;
+  color: #e2e8f0;
+}
+.preview {
+  background-color: #070b12;
+  background-image:
+    linear-gradient(#38547829 1px, transparent 1px),
+    linear-gradient(90deg, #38547829 1px, transparent 1px),
+    radial-gradient(ellipse at center, #1a293e, #070b12);
+  background-size:
+    22px 22px,
+    22px 22px,
+    auto;
+}
+.work > article,
+.work > div:not(.split),
+.work > button,
+.work > select {
+  flex-shrink: 0;
+}
+.sheet select,
+.sheet input {
+  width: 100%;
+}
+.sheet {
+  overscroll-behavior: contain;
+}
+@media (min-width: 1280px) {
+  .sheet {
+    top: 100px;
+    bottom: auto;
+    right: 24px;
+    left: auto;
+    box-shadow: 0 20px 70px #070b1266;
+  }
+}
+@media (max-width: 767px) {
+  .facets {
+    scrollbar-width: none;
+  }
+  .facets button[aria-pressed]:not([aria-pressed="true"]) {
+    order: 2;
+  }
+  .facets b {
+    order: 1;
+  }
+  .bar input[type="search"] {
+    min-width: 100px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+.reader-tools {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  z-index: 2;
+  padding: 8px 0;
+}
+.reader-tools button {
+  min-width: 40px;
+}
+.reader-tools input:first-child {
+  max-width: 100%;
+}
+.detail:has(.reader-tools) {
+  padding-top: 0;
+}
+.detail:has(.reader-tools) > .row:first-child {
+  margin-top: 14px;
+}
+@media (max-width: 767px) {
+  .reader-tools {
+    top: 38px;
+  }
+  .detail > .row:first-child {
+    z-index: 3;
+  }
+}

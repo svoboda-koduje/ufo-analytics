@@ -11,7 +11,16 @@ import {
   Tooltip,
   CartesianGrid,
 } from "recharts";
-export default function Atlas({ list, view, s, set, theme, open }: any) {
+export default function Atlas({
+  list,
+  view,
+  s,
+  set,
+  theme,
+  open,
+  en,
+  counts = [],
+}: any) {
   const ref = useRef<HTMLDivElement>(null),
     [country, C] = useState(""),
     [err, E] = useState(false);
@@ -117,19 +126,32 @@ export default function Atlas({ list, view, s, set, theme, open }: any) {
       </>
     );
   function chart(k, i) {
-    const counts = {};
-    for (const y of list) {
-      const vals =
-        k === "rok" || k === "dekáda"
-          ? [
-              ...new Set(
-                y.years.map((a) => (k === "rok" ? a : Math.floor(a / 10) * 10)),
-              ),
-            ]
-          : [kinds[y[k]] || y[k]];
-      for (const v of vals) counts[String(v)] = (counts[String(v)] || 0) + 1;
-    }
-    const data = Object.entries(counts).map(([name, value]) => ({
+    const totals = {};
+    if (counts.length && ["agency", "kind", "type"].includes(k)) {
+      for (const c of counts) {
+        const label =
+          k === "agency"
+            ? c.agency
+            : k === "kind"
+              ? kinds[c.category]
+              : c.medium;
+        totals[label] = (totals[label] || 0) + Number(c.total);
+      }
+    } else
+      for (const y of list) {
+        const vals =
+          k === "rok" || k === "dekáda"
+            ? [
+                ...new Set(
+                  y.years.map((a) =>
+                    k === "rok" ? a : Math.floor(a / 10) * 10,
+                  ),
+                ),
+              ]
+            : [kinds[y[k]] || y[k]];
+        for (const v of vals) totals[String(v)] = (totals[String(v)] || 0) + 1;
+      }
+    const data = Object.entries(totals).map(([name, value]) => ({
       name,
       value,
     }));
@@ -169,38 +191,47 @@ export default function Atlas({ list, view, s, set, theme, open }: any) {
   if (view === "timeline")
     return (
       <>
-        <button onClick={() => set({ dateKind: "pozorovani" })}>
-          Pozorování
-        </button>
-        <button onClick={() => set({ dateKind: "dokument" })}>Dokument</button>
-        {[-1, 1].map((n) => (
-          <button
-            key={n}
-            onClick={() =>
-              set({ start: +(s.start || 1950) + n, end: +(s.end || 1959) + n })
-            }
-          >
-            {n < 0 ? "←" : "→"}
+        <div className="row">
+          <button onClick={() => set({ dateKind: "pozorovani" })}>
+            Pozorování
           </button>
-        ))}
-        {chart("rok", 4)}
-        {Array.from(
-          new Set<number>(
-            list.flatMap((x) => x.years.map((y) => Math.floor(y / 10) * 10)),
-          ),
-        )
-          .sort()
-          .map((y) => (
-            <button key={y} onClick={() => set({ start: y, end: y + 9 })}>
-              {y}–{y + 9}
+          <button onClick={() => set({ dateKind: "dokument" })}>
+            Dokument
+          </button>
+          {[-1, 1].map((n) => (
+            <button
+              key={n}
+              onClick={() =>
+                set({
+                  start: +(s.start || 1950) + n,
+                  end: +(s.end || 1959) + n,
+                })
+              }
+            >
+              {n < 0 ? "←" : "→"}
             </button>
           ))}
+        </div>
+        {chart("rok", 4)}
+        <div className="row">
+          {Array.from(
+            new Set<number>(
+              list.flatMap((x) => x.years.map((y) => Math.floor(y / 10) * 10)),
+            ),
+          )
+            .sort()
+            .map((y) => (
+              <button key={y} onClick={() => set({ start: y, end: y + 9 })}>
+                {y}–{y + 9}
+              </button>
+            ))}
+        </div>
         {list
           .slice()
           .sort((a, b) => a.years[0] - b.years[0])
           .map((y) => (
             <button key={y.id} className="item" onClick={() => open(y)}>
-              {y.date} · {y.title}
+              {y.date} · {en ? y.en : y.title}
             </button>
           ))}
       </>
@@ -212,11 +243,19 @@ export default function Atlas({ list, view, s, set, theme, open }: any) {
         {list.reduce((a, x) => a + (x.type === "PDF" ? x.count : 0), 0)} stran
         PDF
       </h2>
-      {["Resolved", "Unresolved", "Neuvedeno"].map((t) => (
-        <button key={t}>
-          {t} · {list.filter((x) => (x.status || "Neuvedeno") === t).length}
-        </button>
-      ))}
+      {list.some((x) => x.status) ? (
+        ["Resolved", "Unresolved", "Neuvedeno"].map((t) => (
+          <span key={t}>
+            {t} · {list.filter((x) => (x.status || "Neuvedeno") === t).length}
+          </span>
+        ))
+      ) : (
+        <p>
+          {en
+            ? "Official case classifications are not available in this export."
+            : "V tomto exportu chybí ověřený stav vyřešení případů AARO."}
+        </p>
+      )}
       <div className="parallel">
         {["dekáda", "agency", "type", "kind"].map(chart)}
       </div>

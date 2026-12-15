@@ -94,6 +94,13 @@ export default function Atlas({
               "text-size": 13,
             },
           });
+          const canvas = m.getCanvas();
+          const resetCursor = () => canvas.style.removeProperty("cursor");
+          m.on("mousemove", "dots", () => {
+            if (!m.isMoving()) canvas.style.cursor = "default";
+          });
+          m.on("mouseleave", "dots", resetCursor);
+          m.on("movestart", resetCursor);
           m.on("click", "dots", async (e) => {
             const f = e.features[0];
             if (f.properties.cluster) {

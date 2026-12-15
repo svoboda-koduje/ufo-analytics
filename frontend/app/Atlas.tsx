@@ -1,3 +1,4 @@
+import { loadMap, darkStyle } from "./mapStyle";
 import React, { useEffect, useRef, useState } from "react";
 import { countryCentres } from "./geo";
 import { palette, kinds } from "./data";
@@ -29,7 +30,8 @@ export default function Atlas({
     if (view !== "map") return;
     let m,
       ok = true;
-    import("maplibre-gl")
+    E(false);
+    loadMap()
       .then(({ Map, NavigationControl }) => {
         if (!ok) return;
         m = new Map({
@@ -37,10 +39,18 @@ export default function Atlas({
           style:
             "https://tiles.openfreemap.org/styles/" +
             (theme === "dark" ? "dark" : "positron"),
+          transformStyle: theme === "dark" ? darkStyle : undefined,
           center: [-25, 30],
           zoom: 1,
+          renderWorldCopies: false,
         });
         m.addControl(new NavigationControl());
+        m.on("error", () => {
+          if (ok && !m.isStyleLoaded()) E(true);
+        });
+        m.once("idle", () => {
+          if (ok) E(false);
+        });
         m.on("load", () => {
           m.addSource("cases", {
             type: "geojson",
@@ -79,6 +89,8 @@ export default function Atlas({
             filter: ["has", "point_count"],
             layout: {
               "text-field": ["get", "point_count_abbreviated"],
+              "text-font": ["Noto Sans Regular"],
+              "text-allow-overlap": true,
               "text-size": 13,
             },
           });

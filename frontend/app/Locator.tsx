@@ -1,3 +1,4 @@
+import { loadMap, darkStyle } from "./mapStyle";
 import React, { useEffect, useRef, useState } from "react";
 import { countryCentres } from "./geo";
 export default function Locator({ country, en }: any) {
@@ -9,12 +10,14 @@ export default function Locator({ country, en }: any) {
     if (!show || !center) return;
     let alive = true,
       map;
-    import("maplibre-gl")
+    E(false);
+    loadMap()
       .then(({ Map, Marker, NavigationControl }) => {
         if (!alive) return;
         const pos: [number, number] = [center[1], center[0]];
         map = new Map({
           container: box.current,
+          transformStyle: darkStyle,
           center: pos,
           style: "https://tiles.openfreemap.org/styles/dark",
           zoom: 2,
@@ -22,6 +25,12 @@ export default function Locator({ country, en }: any) {
         });
         new Marker({ color: "#38bdf8" }).setLngLat(pos).addTo(map);
         map.addControl(new NavigationControl());
+        map.on("error", () => {
+          if (alive && !map.isStyleLoaded()) E(true);
+        });
+        map.once("idle", () => {
+          if (alive) E(false);
+        });
       })
       .catch(() => E(true));
     return () => {

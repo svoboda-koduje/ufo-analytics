@@ -665,3 +665,4 @@ dialog {
     z-index: 3;
   }
 }
+.maplibregl-map .maplibregl-ctrl-attrib a{background:transparent;color:#132039;min-height:0;padding:0 2px;border:0;font:inherit}.maplibregl-map .maplibregl-ctrl-attrib{background:#e8f1fae8;color:#132039}.maplibregl-map .maplibregl-ctrl button{min-width:0;min-height:0;padding:0}.maplibregl-map{background:#081a30}

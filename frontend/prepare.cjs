@@ -1,3 +1,7 @@
+// MapLibre's module worker must be served as JavaScript even on static hosts.
+const files = require("node:fs");
+files.mkdirSync("public", {recursive:true});
+files.copyFileSync("node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs","public/maplibre-worker.js");
 if (
   process.env.NEXT_PUBLIC_SUPABASE_URL &&
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&

@@ -13,3 +13,8 @@ backend/incoming_data/*
 .env.*
 !.env.example
 backend/local_state/
+
+frontend/out/
+frontend/public/archive/
+frontend/r2-stage/
+*.tsbuildinfo

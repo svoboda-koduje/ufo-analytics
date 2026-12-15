@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+.env*
+public/archive
+app/source_catalog.json
+app/file_to_asset_mapping.json
+app/catalogue.ts
+r2-stage

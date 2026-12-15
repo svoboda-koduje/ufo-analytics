@@ -1,328 +1,816 @@
-'use client';
-
-import React, { useState, useEffect, useCallback } from 'react';
-import dynamic from 'next/dynamic';
-import type { UfoCase } from './MapComponent';
-import { sourceFor } from './catalogue';
-
-const DynamicMap = dynamic(() => import('./MapComponent'), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-full items-center justify-center text-slate-500 font-mono text-xs">
-      Načítám GIS modul mapy...
-    </div>
-  )
-});
-
-interface Stats {
-  total_cases: number;
-  resolved_cases: number;
-  unresolved_cases: number;
-  unresolved_percentage: number;
-}
-
-// A display index is never a source identifier. Ambiguous matches remain searches.
-const getAssetInfo = (item: UfoCase | null) => {
-  const source = item ? sourceFor(item.title || '', item.asset_file_name) : undefined;
-  return { assetName: source?.asset_file_name || item?.asset_file_name || '',
-    url: source?.source_url || 'https://www.war.gov/UFO/?search=' + encodeURIComponent(item?.asset_file_name || item?.title || '') };
-};
-
-export default function UFOAnalyticsDashboard() {
-  const [cases, setCases] = useState<UfoCase[]>([]);
-  const [stats, setStats] = useState<Stats | null>(null);
-  const [lang, setLang] = useState<'cs' | 'en'>('cs');
-  const [searchFilter, setSearchFilter] = useState('');
-  const [loading, setLoading] = useState(true);
-  const [selectedCase, setSelectedCase] = useState<UfoCase | null>(null);
-
-  const loadEngineData = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await fetch('https://ufo-analytics-backend.onrender.com/api/cases', {
-        headers: { 'Accept': 'application/json' }
-      });
-
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          setCases(data);
-          setSelectedCase(data[0]);
-
-          const total = data.length;
-          const resolved = data.filter((c: UfoCase) => c.status?.toLowerCase() === 'resolved').length;
-          const unresolved = total - resolved;
-
-          setStats({
-            total_cases: total,
-            resolved_cases: resolved,
-            unresolved_cases: unresolved,
-            unresolved_percentage: total > 0 ? Number(((unresolved / total) * 100).toFixed(1)) : 0
-          });
-        }
-      }
-    } catch (err) {
-      console.error("Chyba spojení s backendem:", err);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
+"use client";
+import React, { useEffect, useState, useRef } from "react";
+import { base, key, read, fold, kinds, types } from "./data";
+import { Parallel, Photo } from "./Parallel";
+import Guide, { Cover } from "./Guide";
+import Reader from "./Reader";
+import dynamic from "next/dynamic";
+const Locator = dynamic(() => import("./Locator"), { ssr: false });
+const Atlas = dynamic(() => import("./Atlas"), { ssr: false });
+import { Drawer } from "vaul";
+const modes = { split: "Badatelna", grid: "Mřížka", table: "Tabulka" },
+  views = { map: "Mapa světa", timeline: "Časová osa", stats: "Statistiky" };
+const topics = [
+  "Přímá pozorování",
+  "Videa a snímky",
+  "Modrá kniha",
+  "AAWSAP / DIRD",
+  "Mimo USA",
+  "Závěry AARO",
+  "Nejnovější várka",
+];
+const initial = () => Object.fromEntries(new URLSearchParams(location.search));
+const uniq = (d, k) =>
+  Array.from(new Set<string>(d.map((r) => r[k]).filter(Boolean))).sort();
+const copy = (t) =>
+  navigator.clipboard
+    .writeText(t)
+    .then(() => alert("Zkopírováno"))
+    .catch(() => prompt("Kopírovat", t));
+function Detail({ x, s, set, rows, open, back, en }: any) {
+  const [r, L] = useState<any>(),
+    [lock, toggle] = useState(true);
   useEffect(() => {
-    loadEngineData();
-  }, [loadEngineData]);
-
-  useEffect(() => {
-    if (selectedCase && selectedCase.id) {
-      const rowElement = document.getElementById(`case-row-${selectedCase.id}`);
-      if (rowElement) {
-        rowElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
-  }, [selectedCase]);
-
-  const filteredCases = cases.filter(c => {
-    const q = searchFilter.toLowerCase();
-    const assetInfo = getAssetInfo(c);
-    return (
-      (c.id !== undefined && String(c.id).toLowerCase().includes(q)) ||
-      (c.case_id && c.case_id.toLowerCase().includes(q)) ||
-      (c.title && c.title.toLowerCase().includes(q)) ||
-      (c.location && c.location.toLowerCase().includes(q)) ||
-      (assetInfo.assetName && assetInfo.assetName.toLowerCase().includes(q))
-    );
-  });
-
-  const currentAssetInfo = getAssetInfo(selectedCase);
-
+    read("d" + x.i)
+      .then((v) => L(v.source_id === x.id ? v : false))
+      .catch(() => L(false));
+  }, [x.i]);
+  if (r === false) return <button onClick={back}>Chyba načtení · Zpět</button>;
+  if (!r) return <div className="skeleton" />;
+  const a = r.analyses[s.asset || 0],
+    cs = r.translation.description_cs,
+    eng = r.description_en;
   return (
-    <div className="min-h-screen bg-[#070d1e] text-slate-100 p-4 md:p-8 font-sans">
-      <a href="/badatelna" className="block mb-5 rounded-lg border border-cyan-500 bg-cyan-950 p-4 text-cyan-100 font-semibold">Otevřít český archiv všech šesti várek · popisy, originály, filtry a časová osa →</a>
-      <header className="mb-6 border-b border-slate-800 pb-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-extrabold text-white flex items-center gap-2">
-            <span>🛸</span> UFO / UAP Analytics Engine
-          </h1>
-          <p className="text-slate-400 text-xs md:text-sm mt-1">
-            {lang === 'cs'
-              ? "Pokročilá badatelská analýza odtajněných spisů z portálu war.gov/UFO."
-              : "Advanced research analysis of declassified documents from war.gov/UFO."}
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => setLang(lang === 'cs' ? 'en' : 'cs')}
-            className="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3.5 py-1.5 rounded text-xs font-mono transition shadow"
-          >
-            🌐 {lang === 'cs' ? 'English Version' : 'Česká verze'}
-          </button>
-        </div>
-      </header>
-
-      {stats && (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-          <div className="bg-[#0c1633] border border-slate-800 p-4 rounded-lg shadow">
-            <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
-              {lang === 'cs' ? 'Celkem zkoumaných spisů' : 'Total Examined Files'}
-            </div>
-            <div className="text-2xl md:text-3xl font-bold font-mono text-cyan-400 mt-1">
-              {stats.total_cases}
-            </div>
-          </div>
-          <div className="bg-[#0c1633] border border-slate-800 p-4 rounded-lg shadow">
-            <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
-              {lang === 'cs' ? 'Nevysvětlené úkazy' : 'Unresolved Cases'}
-            </div>
-            <div className="text-2xl md:text-3xl font-bold font-mono text-rose-400 mt-1">
-              {stats.unresolved_cases} <span className="text-xs font-normal text-rose-300">({stats.unresolved_percentage}%)</span>
-            </div>
-          </div>
-          <div className="bg-[#0c1633] border border-slate-800 p-4 rounded-lg shadow">
-            <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
-              {lang === 'cs' ? 'Vyřešené / Identifikované' : 'Resolved Cases'}
-            </div>
-            <div className="text-2xl md:text-3xl font-bold font-mono text-emerald-400 mt-1">
-              {stats.resolved_cases}
-            </div>
-          </div>
-          <div className="bg-[#0c1633] border border-slate-800 p-4 rounded-lg shadow">
-            <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
-              {lang === 'cs' ? 'Stav systému' : 'System Status'}
-            </div>
-            <div className="text-xs font-mono text-emerald-400 mt-2 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Live: Supabase ({cases.length} Spisů)
-            </div>
-          </div>
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* GIS Mapa */}
-        <section className="lg:col-span-5 bg-[#0c1633] border border-slate-800 p-4 rounded-lg flex flex-col h-[520px] shadow">
-          <div className="flex justify-between items-center mb-3">
-            <h2 className="text-sm font-mono text-cyan-300 font-bold flex items-center gap-2">
-              🗺️ {lang === 'cs' ? 'Interaktivní GIS mapa' : 'Interactive GIS Map'}
-            </h2>
-            <span className="text-[11px] font-mono text-slate-400">
-              {filteredCases.length} {lang === 'cs' ? 'bodů' : 'points'}
-            </span>
-          </div>
-          <div className="flex-1 rounded overflow-hidden border border-slate-800 bg-slate-950 relative">
-            <DynamicMap
-              cases={filteredCases}
-              selectedCase={selectedCase}
-              onMarkerClick={(c: UfoCase) => setSelectedCase(c)}
-            />
-          </div>
-        </section>
-
-        {/* Katalog spisů */}
-        <section className="lg:col-span-7 bg-[#0c1633] border border-slate-800 p-4 rounded-lg flex flex-col h-[520px] shadow">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-3">
-            <h2 className="text-sm font-mono text-cyan-300 font-bold flex items-center gap-2">
-              📋 {lang === 'cs' ? 'Katalog odtajněných spisů' : 'Declassified Files Catalog'}
-            </h2>
-            <div className="relative w-full sm:w-80">
-              <input
-                type="text"
-                placeholder={lang === 'cs' ? "Filtrovat ID, název, ASSET, lokaci..." : "Filter ID, title, ASSET, location..."}
-                value={searchFilter}
-                onChange={(e) => setSearchFilter(e.target.value)}
-                className="bg-slate-950 border border-slate-800 rounded px-3 py-1.5 pr-8 text-xs font-mono text-cyan-300 focus:outline-none focus:border-cyan-500 w-full"
-              />
-              {searchFilter && (
-                <button
-                  onClick={() => setSearchFilter('')}
-                  className="absolute right-2.5 top-1.5 text-xs text-slate-400 hover:text-white"
-                  title="Zrušit filtr"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-          </div>
-
-          <div className="overflow-y-auto flex-1 bg-slate-950/60 rounded border border-slate-800/80 custom-scrollbar">
-            <table className="w-full text-left text-xs font-mono">
-              <thead className="sticky top-0 bg-slate-950 text-slate-400 border-b border-slate-800 z-10 uppercase text-[11px]">
-                <tr>
-                  <th className="py-2.5 px-3">ID</th>
-                  <th className="py-2.5 px-3">{lang === 'cs' ? 'Název spisu / ASSET' : 'Title / ASSET'}</th>
-                  <th className="py-2.5 px-3">Status</th>
-                  <th className="py-2.5 px-3 text-right">Akce</th>
-                </tr>
-              </thead>
-              <tbody>
-                {loading ? (
-                  <tr>
-                    <td colSpan={4} className="text-center py-12 text-slate-400">
-                      Načítám data z databáze...
-                    </td>
-                  </tr>
-                ) : filteredCases.length === 0 ? (
-                  <tr>
-                    <td colSpan={4} className="text-center py-12 text-slate-400">
-                      Žádné záznamy neodpovídají filtru.
-                    </td>
-                  </tr>
-                ) : (
-                  filteredCases.map((c) => {
-                    const rowAsset = getAssetInfo(c);
-                    return (
-                      <tr
-                        key={String(c.id)}
-                        id={`case-row-${c.id}`}
-                        onClick={() => setSelectedCase(c)}
-                        className={`border-b border-slate-800/50 cursor-pointer transition ${
-                          selectedCase?.id === c.id
-                            ? 'bg-cyan-950/40 border-l-4 border-l-cyan-400 text-white'
-                            : 'hover:bg-slate-900/60 text-slate-300'
-                        }`}
-                      >
-                        <td className="py-2.5 px-3 text-cyan-400 font-bold whitespace-nowrap">{c.id}</td>
-                        <td className="py-2.5 px-3 max-w-xs truncate">
-                          <span className="font-semibold text-slate-200">{c.title}</span>
-                          {rowAsset.assetName && (
-                            <span className="block text-[10px] text-cyan-400/80 truncate mt-0.5">
-                              {rowAsset.assetName}
-                            </span>
-                          )}
-                        </td>
-                        <td className="py-2.5 px-3 whitespace-nowrap">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-red-950/80 text-rose-300 border border-rose-800/40">
-                            {c.status || "Unresolved"}
-                          </span>
-                        </td>
-                        <td className="py-2.5 px-3 text-right whitespace-nowrap">
-                          <button
-                            onClick={(e) => { e.stopPropagation(); setSelectedCase(c); }}
-                            className="bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1 rounded text-[11px] font-medium transition shadow"
-                          >
-                            Detail
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })
-                )}
-              </tbody>
-            </table>
-          </div>
-        </section>
+    <>
+      <div className="row">
+        <button onClick={back}>
+          ← Zpět {s.from === "grid" ? "do mřížky" : ""}
+        </button>
+        <code>
+          R{x.release} · {x.code}
+        </code>
+        <button onClick={() => set({ agency: x.agency })}>{x.agency}</button>
       </div>
-
-      {/* Spodní panel s paralelní analýzou */}
-      {selectedCase && (
-        <section className="mt-6 bg-[#0c1633] border border-slate-800 p-5 rounded-lg shadow">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 pb-4 border-b border-slate-800">
-            <div>
-              <h2 className="text-base md:text-lg font-mono font-bold text-white flex items-center gap-2">
-                🔬 {lang === 'cs' ? 'Detail případu: Paralelní analýza dokumentu' : 'Case Detail: Parallel Document Analysis'}
-                <span className="text-xs bg-slate-950 text-cyan-400 px-2 py-0.5 rounded border border-slate-800">
-                  ID: {selectedCase.id}
-                </span>
-              </h2>
-              {currentAssetInfo.assetName && (
-                <div className="text-xs font-mono text-cyan-300 mt-1">
-                  <span className="text-slate-400">Oficiální ASSET FILE NAME:</span> {currentAssetInfo.assetName}
-                </div>
+      <h2>{en ? x.en : x.title}</h2>
+      <div className="row wrap">
+        <a className="primary" target="_blank" href={r.source_url}>
+          war.gov ↗
+        </a>
+        {(r.download_url || r.video_page_url) && (
+          <a target="_blank" href={r.download_url || r.video_page_url}>
+            Originál ↗
+          </a>
+        )}
+        {x.wayback_url && <a href={x.wayback_url}>Archiv ↗</a>}
+        <button onClick={() => copy(location.href)}>
+          {en ? "Share link" : "Sdílet odkaz"}
+        </button>
+      </div>
+      <div className="row tabs">
+        {[
+          en ? "Overview" : "Přehled a metadata",
+          (en ? "Analysis (" : "Rozbor (") + (a?.units || 0) + ")",
+          "Paralelní EN / CZ",
+        ].map((l, i) => {
+          const t = ["overview", "analysis", "parallel"][i];
+          return (
+            <button
+              key={t}
+              aria-pressed={(s.tab || "overview") === t}
+              onClick={() => set({ tab: t })}
+            >
+              {l}
+            </button>
+          );
+        })}
+      </div>
+      {s.tab === "analysis" ? (
+        <>
+          {r.analyses.length > 1 &&
+            r.analyses.map((v, i) => (
+              <button key={i} onClick={() => set({ asset: i, page: 1 })}>
+                Soubor {i + 1}
+              </button>
+            ))}
+          {x.type === "VID" && (
+            <p>
+              AI hodnotí pouze vybrané snímky. Pohyb a zvuk nejsou pokryty v
+              plném rozsahu.
+            </p>
+          )}
+          {a ? (
+            <Reader key={a.sha256} {...{ a, r, s, set }} />
+          ) : (
+            "Rozbor není dostupný."
+          )}
+        </>
+      ) : s.tab === "parallel" ? (
+        <>
+          <button onClick={() => toggle(!lock)}>
+            {lock ? "Odemknout" : "Synchronizovat"}
+          </button>
+          <button onClick={() => copy(x.code + " · " + r.source_url)}>
+            Kopírovat citaci
+          </button>
+          <Parallel {...{ eng, cs, lock }} />
+        </>
+      ) : (
+        <>
+          <p>
+            {x.dateKind === "pozorovani"
+              ? "Pozorování"
+              : x.dateKind === "dokument"
+                ? "Dokument"
+                : "Katalog"}{" "}
+            · {x.date}　/　{x.place}　/　{x.type}　/　AARO ·{" "}
+            {x.status || "neuvedeno"}
+          </p>
+          <Locator country={x.country} en={en} />
+          {x.thumbnail_url && <Photo x={x} />}
+          <h3>
+            {en ? "Publisher description" : "Popis vydavatele · český překlad"}
+          </h3>
+          {(en ? eng : cs)
+            .split(/(?:AARO Comment|Komentář AARO):/i)
+            .map((text, i) => (
+              <p key={i} className={i ? "official" : ""}>
+                {i > 0 && (
+                  <b>
+                    Komentář AARO
+                    <br />
+                  </b>
+                )}
+                {text}
+              </p>
+            ))}
+          {r.related_ids.length > 0 && <h3>Související materiály</h3>}
+          {r.related_ids.map((id) => {
+            const y = rows.find(
+              (z) => z.code === id || z.id.startsWith(id + "-"),
+            );
+            return y ? (
+              <button className="item" key={id} onClick={() => open(y)}>
+                {y.type} · {y.title}
+              </button>
+            ) : (
+              <code key={id}> {id} </code>
+            );
+          })}
+        </>
+      )}
+    </>
+  );
+}
+export default function App() {
+  const [s, S] = useState<any>({}),
+    [rows, R] = useState<any[]>([]),
+    [fail, F] = useState(false),
+    [first, B] = useState(false),
+    [theme, T] = useState("dark"),
+    [filters, D] = useState(false),
+    [limit, N] = useState(60);
+  const help = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const sync = () => S({ view: localStorage.view || "split", ...initial() });
+    sync();
+    B(!localStorage.seen);
+    T(
+      localStorage.theme ||
+        (matchMedia("(prefers-color-scheme:light)").matches ? "light" : "dark"),
+    );
+    read("index")
+      .then(R)
+      .catch(() => F(true));
+    addEventListener("popstate", sync);
+    return () => removeEventListener("popstate", sync);
+  }, []);
+  function set(p, reset = false) {
+    const next = { ...(reset ? { view: s.view, lang: s.lang } : s), ...p };
+    if (
+      Object.keys(p).some((k) =>
+        [
+          "q",
+          "type",
+          "kind",
+          "start",
+          "end",
+          "country",
+          "agency",
+          "analysis",
+          "dateKind",
+          "release",
+          "fromTime",
+          "toTime",
+          "status",
+        ].includes(k),
+      )
+    ) {
+      for (const k of ["doc", "from", "asset", "find", "hit", "tab", "page"])
+        delete next[k];
+    }
+    Object.keys(next).forEach((k) => {
+      if (next[k] == null || next[k] === "") delete next[k];
+    });
+    history[p.q != null || p.find != null ? "replaceState" : "pushState"](
+      {},
+      "",
+      "/?" + new URLSearchParams(next),
+    );
+    S(next);
+    if (!("doc" in p || "tab" in p || "page" in p || "find" in p)) N(60);
+  }
+  const [matches, M] = useState<string[]>([]),
+    [counts, K] = useState<any[]>([]);
+  useEffect(() => {
+    if (base)
+      fetch(base + "/rest/v1/rpc/archive_counts", {
+        method: "POST",
+        headers: { apikey: key! },
+      })
+        .then((r) => r.json())
+        .then((v) => Array.isArray(v) && K(v))
+        .catch(() => K([]));
+  }, []);
+  useEffect(() => {
+    M([]);
+    if (!s.q) return;
+    let ok = true;
+    const id = setTimeout(async () => {
+      try {
+        const ids = base
+          ? await fetch(base + "/rest/v1/rpc/archive_search", {
+              method: "POST",
+              headers: { apikey: key!, "Content-Type": "application/json" },
+              body: JSON.stringify({ term: s.q }),
+            }).then((r) => r.json())
+          : await read("search").then((d) =>
+              rows
+                .filter((r) => fold(d[r.i]).includes(fold(s.q)))
+                .map((r) => r.id),
+            );
+        if (ok && Array.isArray(ids)) M(ids);
+      } catch {
+        if (ok) M([]);
+      }
+    }, 320);
+    return () => {
+      ok = false;
+      clearTimeout(id);
+    };
+  }, [s.q, rows]);
+  const view = s.view || "split",
+    en = s.lang === "en",
+    latest = uniq(rows, "release").at(-1),
+    local = !!modes[view];
+  const presets = [
+    { kind: "pozorovani", analysis: "ano" },
+    { type: "VID,IMG" },
+    { start: 1946, end: 1969, view: "timeline" },
+    { kind: "vyzkum", q: "AAWSAP" },
+    { country: "!USA", view: "map" },
+    { status: "komentář" },
+    { release: latest },
+  ];
+  const lang = (cz, english) => (en ? english : cz);
+  const topicNames = en
+    ? [
+        "Direct reports",
+        "Videos and images",
+        "Blue Book",
+        "AAWSAP / DIRD",
+        "Outside the US",
+        "AARO comments",
+        "Latest release",
+      ]
+    : topics;
+  const modeNames = en
+    ? { split: "Reader", grid: "Grid", table: "Table" }
+    : modes;
+  const apply = (i) =>
+    set({ view: local ? view : "split", ...presets[i], topic: i + 1 }, true);
+  const labels = en
+    ? {
+        kind: "Category",
+        type: "Media",
+        start: "From",
+        end: "To",
+        country: "Country",
+        release: "Release",
+        agency: "Agency",
+        analysis: "Analysis",
+        dateKind: "Date meaning",
+        fromTime: "Time from",
+        toTime: "Time to",
+        status: "AARO",
+        q: "Search",
+      }
+    : {
+        kind: "Povaha",
+        type: "Médium",
+        start: "Od",
+        end: "Do",
+        country: "Země",
+        release: "Várka",
+        agency: "Agentura",
+        analysis: "Rozbor",
+        dateKind: "Význam data",
+        fromTime: "Čas od",
+        toTime: "Čas do",
+        status: "AARO",
+        q: "Hledání",
+      };
+  const active = Object.keys(labels).filter((k) => s[k]);
+  const select = (k, options) => (
+    <select
+      aria-label={labels[k]}
+      value={s[k] || ""}
+      onChange={(e) => set({ [k]: e.target.value, topic: null })}
+    >
+      <option value="">{labels[k]}</option>
+      {options.map((o) => (
+        <option key={o} value={o}>
+          {kinds[o] || o}
+        </option>
+      ))}
+    </select>
+  );
+  const input = (k, t) => (
+    <input
+      type={t}
+      aria-label={labels[k]}
+      placeholder={labels[k]}
+      value={s[k] || ""}
+      onChange={(e) => set({ [k]: e.target.value, topic: null })}
+    />
+  );
+  const primary = (
+    <>
+      {select("kind", Object.keys(kinds))}
+      {select("type", [...types, "VID,IMG"])}
+      {input("start", "number")}–{input("end", "number")}
+      {select("country", ["!USA", ...uniq(rows, "country")])}
+    </>
+  );
+  const advanced = (
+    <>
+      {select("release", uniq(rows, "release"))}
+      {select("agency", uniq(rows, "agency"))}
+      {select("analysis", ["ano", "ne"])}
+      {select("dateKind", uniq(rows, "dateKind"))}
+      {input("fromTime", "time")}
+      {input("toTime", "time")}
+      {select("status", ["komentář", ...uniq(rows, "status")])}
+    </>
+  );
+  const pool = rows.filter(
+    (x) =>
+      ["kind", "release", "agency", "dateKind"].every(
+        (k) => !s[k] || x[k] === s[k],
+      ) &&
+      (!s.q ||
+        matches.includes(x.id) ||
+        fold([x.title, x.en, x.id, x.place, x.country]).includes(fold(s.q))) &&
+      (!s.country ||
+        (s.country === "!USA"
+          ? x.country && x.country !== "Spojené státy americké"
+          : x.country === s.country)) &&
+      (!s.analysis || !!x.analysis === (s.analysis === "ano")) &&
+      (!s.status ||
+        (s.status === "komentář" ? x.aaro : s.status === x.status)) &&
+      ((!s.start && !s.end) ||
+        [...x.years, ...x.eventYears].some(
+          (y) => y >= Number(s.start || 0) && y <= Number(s.end || 9999),
+        )) &&
+      ((!s.fromTime && !s.toTime) ||
+        x.times.some((t) =>
+          s.fromTime > s.toTime && s.toTime
+            ? t >= s.fromTime || t <= s.toTime
+            : t >= (s.fromTime || "") && t <= (s.toTime || "99"),
+        )),
+  );
+  const list = pool.filter(
+    (x) => !s.type || s.type.split(",").includes(x.type),
+  );
+  if (s.sort)
+    list.sort(
+      (a, b) =>
+        String(
+          s.sort === "date" ? (a.years[0] ?? 9999) : a[s.sort],
+        ).localeCompare(
+          String(s.sort === "date" ? (b.years[0] ?? 9999) : b[s.sort]),
+          "cs",
+          {
+            numeric: true,
+          },
+        ) * (s.desc ? -1 : 1),
+    );
+  const x = s.doc
+    ? rows.find((r) => r.id === s.doc || r.code === s.doc)
+    : list[0];
+  const open = (y) =>
+    set({
+      doc:
+        rows.filter((z) => z.code === y.code).length === 1 &&
+        /^[A-Z0-9-]+$/.test(y.code)
+          ? y.code
+          : y.id,
+      view: view === "map" ? view : "split",
+      from: view === "split" ? s.from : view,
+      tab: null,
+      page: null,
+      find: null,
+      asset: null,
+      hit: null,
+    });
+  const back = () =>
+    set({
+      view: s.from || view,
+      doc: null,
+      from: null,
+      tab: null,
+      page: null,
+      asset: null,
+      find: null,
+    });
+  const switchTo = (v) => {
+    if (modes[v]) localStorage.view = v;
+    set({ view: v, doc: null, from: null, tab: null, page: null });
+  };
+  const detail = !x ? (
+    <button onClick={back}>Spis se nepodařilo najít · Zpět</button>
+  ) : (
+    <section key={x.id} className="detail">
+      <Detail {...{ x, s, set, rows, open, back, en }} />
+    </section>
+  );
+  useEffect(() => {
+    document.documentElement.lang = en ? "en" : "cs";
+  }, [en]);
+  const cards = list.slice(0, limit).map((y) => (
+    <button
+      key={y.id}
+      className="item"
+      aria-pressed={view === "split" && x === y}
+      onClick={() => open(y)}
+    >
+      <Preview y={y} />
+      <span>
+        <small>
+          R{y.release} · {y.type} · {y.date}
+        </small>
+        <strong>{en ? y.en : y.title}</strong>
+        <small>
+          {y.place || "—"} · {y.agency}{" "}
+          {y.file_size_bytes
+            ? (y.file_size_bytes / 1048576).toFixed(1) + " MB"
+            : ""}{" "}
+          {y.analysis ? " · CZ ✓" : ""}
+        </small>
+      </span>
+    </button>
+  ));
+  const cols = {
+    code: "ID",
+    title: "Název",
+    release: "Várka",
+    date: "Datum",
+    place: "Lokace",
+    kind: "Povaha",
+    type: "Médium",
+    status: "AARO",
+    analysis: "Rozbor",
+  };
+  return (
+    <main className={theme}>
+      <header className="row">
+        <h1>
+          UAP{" "}
+          <span>· {lang("Český archiv pramenů", "Czech source archive")}</span>
+        </h1>
+        <nav>
+          {Object.entries(
+            en
+              ? {
+                  split: "Archive",
+                  map: "World map",
+                  timeline: "Timeline",
+                  stats: "Statistics",
+                }
+              : { split: "Badatelna", ...views },
+          ).map(([v, l]) => (
+            <button
+              key={v}
+              aria-pressed={v === "split" ? local : view === v}
+              onClick={() => switchTo(v)}
+            >
+              {l}
+            </button>
+          ))}
+        </nav>
+        <button className="release" onClick={() => apply(6)}>
+          Release {latest} →
+        </button>
+        <small className="live">
+          {base ? "Supabase" : "Archiv"} ·{" "}
+          {counts.length
+            ? counts.reduce((n, c) => n + c.total, 0)
+            : rows.length}{" "}
+          spisů · {uniq(rows, "release").length} várek
+        </small>
+        <button onClick={() => set({ lang: en ? "" : "en" })}>
+          {en ? "CZ" : "EN"}
+        </button>
+        <button
+          aria-label="Motiv"
+          onClick={() =>
+            T((localStorage.theme = theme === "dark" ? "light" : "dark"))
+          }
+        >
+          ◐
+        </button>
+        <button onClick={() => help.current.showModal()}>
+          ? {lang("Jak bádat", "Research guide")}
+        </button>
+      </header>
+      <div className="row pills">
+        {first && (
+          <>
+            <button onClick={() => help.current.showModal()}>
+              {lang(
+                "Poprvé v archivu? 1min průvodce",
+                "New here? One-minute guide",
+              )}
+            </button>
+            <button
+              onClick={() => {
+                localStorage.seen = 1;
+                B(false);
+              }}
+            >
+              ×
+            </button>
+          </>
+        )}
+        {topicNames.map((l, i) => (
+          <button
+            key={i}
+            aria-pressed={+s.topic === i + 1}
+            onClick={() => apply(i)}
+          >
+            {l}
+          </button>
+        ))}
+        <button onClick={() => set({}, true)}>
+          {lang("Vyčistit téma", "Clear topic")}
+        </button>
+      </div>
+      <div className="row bar">
+        <input
+          type="search"
+          aria-label={lang("Hledat", "Search")}
+          placeholder={lang(
+            "Hledat název, popis, kód nebo místo…",
+            "Search title, description, ID or place…",
+          )}
+          value={s.q || ""}
+          onChange={(e) => set({ q: e.target.value })}
+        />
+        <div className="desktop">{primary}</div>
+        <button onClick={() => D(true)}>
+          + {lang("Filtry", "Filters")} ({active.length || 6})
+        </button>
+        {Object.entries(modeNames).map(([v, l]) => (
+          <button
+            className="desktop"
+            key={v}
+            aria-pressed={view === v}
+            onClick={() => switchTo(v)}
+          >
+            {l}
+          </button>
+        ))}
+      </div>
+      <div className="row facets">
+        {["", ...types].map((t) => (
+          <button
+            key={t}
+            aria-pressed={(s.type || "") === t}
+            onClick={() => set({ type: t })}
+          >
+            {t || lang("Vše", "All")} (
+            {t ? pool.filter((y) => y.type === t).length : pool.length})
+          </button>
+        ))}
+        {active.map((k) => (
+          <button key={k} onClick={() => set({ [k]: null, topic: null })}>
+            {labels[k]} · {s[k]} ×
+          </button>
+        ))}
+        <button onClick={() => set({}, true)}>
+          {lang("Zrušit filtry", "Reset")}
+        </button>
+        <b>{list.length} spisů</b>
+      </div>
+      <div className="work">
+        {s.topic && (
+          <button onClick={() => set({ topic: null })}>
+            {topicNames[s.topic - 1]} ·{" "}
+            {
+              [
+                "Zkuste zúžit zemi",
+                "Vyberte VID nebo IMG",
+                "Vyberte dekádu",
+                "Porovnejte agentury",
+                "Vyberte stát",
+                "Ověřte stanovisko v originálu",
+                "Vyberte médium",
+              ][s.topic - 1]
+            }{" "}
+            ×
+          </button>
+        )}
+        {fail ? (
+          <button onClick={() => location.reload()}>
+            Načtení selhalo · Zkusit znovu
+          </button>
+        ) : !rows.length ? (
+          <div className="skeleton" />
+        ) : !local ? (
+          <>
+            <Atlas
+              {...{
+                view,
+                list,
+                s,
+                set,
+                theme,
+                open,
+                en,
+                counts: active.length ? [] : counts,
+              }}
+            />
+            {view === "map" && s.doc && (
+              <MapDetail back={back}>{detail}</MapDetail>
+            )}
+          </>
+        ) : !list.length ? (
+          <p>Žádné výsledky. Upravte filtry.</p>
+        ) : view === "table" ? (
+          <table>
+            <thead>
+              <tr>
+                {Object.entries(cols).map(([k, l]) => (
+                  <th key={k}>
+                    <button
+                      onClick={() =>
+                        set({
+                          sort: k,
+                          desc: s.sort === k && !s.desc ? 1 : null,
+                        })
+                      }
+                    >
+                      {l} ↕
+                    </button>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {list.map((y) => (
+                <tr
+                  key={y.id}
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === "Enter" && open(y)}
+                  onClick={() => open(y)}
+                >
+                  {Object.keys(cols).map((k) => (
+                    <td key={k}>{y[k] ?? "—"}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <div className={view + (s.doc ? " opened" : "")}>
+            <div className="cards">
+              {cards}
+              {limit < list.length && (
+                <button onClick={() => N(limit + 60)}>Další spisy</button>
               )}
             </div>
-
-            <a
-              href={currentAssetInfo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-mono font-bold bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded transition shadow-md shadow-blue-600/30 shrink-0 text-center"
-            >
-              🌐 {lang === 'cs'
-                ? 'Otevřít originální záznam na war.gov'
-                : 'Open original record on war.gov'}
-            </a>
+            {view === "split" && detail}
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div className="bg-slate-950/80 border border-slate-800 p-4 rounded text-xs font-mono">
-              <h3 className="text-slate-400 font-bold uppercase tracking-wider mb-2">
-                {lang === 'cs' ? 'Originál (Angličtina / OCR Senzorová data)' : 'Original (English / OCR Sensor Data)'}
-              </h3>
-              <p className="text-slate-300 leading-relaxed whitespace-pre-wrap max-h-48 overflow-y-auto custom-scrollbar">
-                {selectedCase.original_text || "Originální text záznamu nebyl nalezen."}
-              </p>
-            </div>
-
-            <div className="bg-slate-950/80 border border-cyan-500/20 p-4 rounded text-xs font-mono">
-              <h3 className="text-cyan-400 font-bold uppercase tracking-wider mb-2">
-                {lang === 'cs' ? 'Český překlad a geolokace (LLM AI)' : 'Czech Translation & Geolocation (LLM AI)'}
-              </h3>
-              <p className="text-slate-200 leading-relaxed whitespace-pre-wrap max-h-48 overflow-y-auto custom-scrollbar">
-                {selectedCase.translation_snippet || (selectedCase as any).czech_translation || "Automatická analýza a překlad spisu."}
-              </p>
-            </div>
-          </div>
-        </section>
+        )}
+      </div>
+      <Drawer.Root open={filters} onOpenChange={D}>
+        <Drawer.Portal>
+          <Drawer.Overlay className="veil" />
+          <Drawer.Content className={"sheet " + theme}>
+            <Drawer.Title>Filtry</Drawer.Title>
+            {Object.entries(modeNames).map(([v, l]) => (
+              <button
+                key={v}
+                onClick={() => {
+                  switchTo(v);
+                  D(false);
+                }}
+              >
+                {l}
+              </button>
+            ))}
+            {primary}
+            {advanced}
+            <button className="primary" onClick={() => D(false)}>
+              Zobrazit {list.length} spisů
+            </button>
+          </Drawer.Content>
+        </Drawer.Portal>
+      </Drawer.Root>
+      <dialog ref={help}>
+        <button onClick={() => help.current.close()}>Zavřít ×</button>
+        <Guide en={en} />
+      </dialog>
+    </main>
+  );
+}
+function Preview({ y }: any) {
+  const [hover, H] = useState(false),
+    timer = useRef<any>(null);
+  return (
+    <div
+      className={"preview " + y.type}
+      onMouseEnter={() => (timer.current = setTimeout(() => H(true), 420))}
+      onMouseLeave={() => {
+        clearTimeout(timer.current);
+        H(false);
+      }}
+    >
+      {y.thumbnail_url ? (
+        <img
+          loading="lazy"
+          src={(hover && y.hover_preview_url) || y.thumbnail_url}
+          alt=""
+        />
+      ) : (
+        <Cover y={y} />
       )}
+      <small>
+        {["◎", "◇", "▤", "◷", "○"][Object.keys(kinds).indexOf(y.kind)]}{" "}
+        {kinds[y.kind]}
+      </small>
+      <b>R{y.release}</b>
+      {y.thumbnail_url && y.type === "VID" && <i>▶</i>}
+      <em>
+        {y.type === "PDF"
+          ? y.count + " s."
+          : y.duration_seconds
+            ? new Date(y.duration_seconds * 1000).toISOString().slice(14, 19)
+            : ""}
+      </em>
     </div>
+  );
+}
+function MapDetail({ back, children }: any) {
+  const [mobile, M] = useState(false),
+    [snap, P] = useState<number | string | null>(0.5);
+  useEffect(() => {
+    const q = matchMedia("(max-width:767px)"),
+      sync = () => M(q.matches);
+    sync();
+    q.addEventListener("change", sync);
+    return () => q.removeEventListener("change", sync);
+  }, []);
+  if (!mobile) return <aside>{children}</aside>;
+  return (
+    <Drawer.Root
+      open
+      modal={false}
+      snapPoints={[0.2, 0.5, 1]}
+      activeSnapPoint={snap}
+      setActiveSnapPoint={P}
+      onOpenChange={(v) => !v && back()}
+    >
+      <Drawer.Portal>
+        <Drawer.Content className="mapdrawer">
+          <Drawer.Title>Detail spisu</Drawer.Title>
+          <div className="row">
+            {["Náhled", "Polovina", "Celý spis"].map((l, i) => (
+              <button key={i} onClick={() => P([0.2, 0.5, 1][i])}>
+                {l}
+              </button>
+            ))}
+            <button onClick={back}>Zavřít</button>
+          </div>
+          <div
+            style={{
+              height: "calc(" + Number(snap) * 100 + "dvh - 110px)",
+              overflow: "auto",
+            }}
+          >
+            {children}
+          </div>
+        </Drawer.Content>
+      </Drawer.Portal>
+    </Drawer.Root>
   );
 }

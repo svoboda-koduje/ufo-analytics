@@ -54,7 +54,7 @@ def export(video_path=None):
                 continue
         if record: record['local_filenames'].append(p.name)
         else: unmatched.append(p.name)
-    public=sources.BASE.parent/'frontend/public/research';public.mkdir(parents=True,exist_ok=True)
+    public=sources.BASE.parent/'legacy/research';public.mkdir(parents=True,exist_ok=True)
     with closing(archive.connect(sources.BASE/'local_state/archive.sqlite3')) as db:
         summaries=research.summaries(db)
         byname={Path(x['path']).name.casefold():x['sha256'] for x in db.execute('SELECT path,sha256 FROM paths WHERE present=1')}

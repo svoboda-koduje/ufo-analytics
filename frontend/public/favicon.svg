@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>UAP · Český archiv pramenů</title>
+  <defs>
+    <linearGradient id="pin" x1="0" x2="0.35" y1="0" y2="1">
+      <stop stop-color="#70e6f9"/>
+      <stop offset=".5" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#26c99b"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#pin)" stroke="#0b1830" stroke-width="2" d="M32 63S5 43 5 26C5 10 16 1 32 1s27 9 27 25C59 43 32 63 32 63Z"/>
+  <circle cx="32" cy="26" r="20" fill="#0b1830"/>
+  <path fill="#79dcff" d="M21 25a11 11 0 0 1 22 0Z"/>
+  <path fill="#38bdf8" d="M18 31h28c-1 10-27 10-28 0Z"/>
+  <path fill="#f1f8ff" stroke="#0b1830" stroke-width="2" d="M8 29l11-6q13 2 26 0l11 6q3 3-2 4-22 4-44 0-5-1-2-4Z"/>
+  <g fill="#086392"><circle cx="21" cy="29" r="2.6"/><circle cx="43" cy="29" r="2.6"/></g>
+  <path fill="#0b1830" d="M25 49q7 3 14 0-7 10-14 0Z"/>
+</svg>

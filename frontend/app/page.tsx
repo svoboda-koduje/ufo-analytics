@@ -40,6 +40,7 @@ function Detail({ x, s, set, rows, open, back, en }: any) {
   const a = r.analyses[s.asset || 0],
     cs = r.translation.description_cs,
     eng = r.description_en;
+  const awaitingTranslation = r.translation_status === "pending";
   return (
     <>
       <div className="row">
@@ -112,7 +113,11 @@ function Detail({ x, s, set, rows, open, back, en }: any) {
           <button onClick={() => copy(x.code + " · " + r.source_url)}>
             Kopírovat citaci
           </button>
-          <Parallel {...{ eng, cs, lock }} />
+          {awaitingTranslation ? (
+            <p>{en ? "Czech translation pending." : "Český překlad se připravuje."}</p>
+          ) : (
+            <Parallel {...{ eng, cs, lock }} />
+          )}
         </>
       ) : (
         <>
@@ -128,9 +133,12 @@ function Detail({ x, s, set, rows, open, back, en }: any) {
           <Locator country={x.country} en={en} />
           {x.thumbnail_url && <Photo x={x} />}
           <h3>
-            {en ? "Publisher description" : "Popis vydavatele · český překlad"}
+            {en ? "Publisher description" : awaitingTranslation
+              ? "Popis vydavatele · anglický originál"
+              : "Popis vydavatele · český překlad"}
           </h3>
-          {(en ? eng : cs)
+          {!en && awaitingTranslation && <p>Český překlad se připravuje.</p>}
+          {(en || awaitingTranslation ? eng : cs)
             .split(/(?:AARO Comment|Komentář AARO):/i)
             .map((text, i) => (
               <p key={i} className={i ? "official" : ""}>

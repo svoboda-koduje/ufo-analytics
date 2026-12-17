@@ -2,6 +2,35 @@
 const files = require("node:fs");
 files.mkdirSync("public", {recursive:true});
 files.copyFileSync("node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs","public/maplibre-worker.js");
+const media = files.existsSync("media/index.json") ? require("./media/index.json") : {};
+if (files.existsSync("media/thumbs.json.gz")) {
+  const { gunzipSync } = require("node:zlib");
+  const images = JSON.parse(gunzipSync(files.readFileSync("media/thumbs.json.gz"), {
+    maxOutputLength: 25_000_000,
+  }));
+  const expected = new Set(
+    Object.values(media).flatMap(({ thumbnail_url, hover_preview_url }) =>
+      [thumbnail_url, hover_preview_url].filter(Boolean).map(url => {
+        if (!/^\/thumbs\/[a-f0-9]{64}-(pdf|img|aud|vid|vid-hover)\.webp$/.test(url)) {
+          throw new Error("Invalid thumbnail URL");
+        }
+        return url.slice("/thumbs/".length);
+      })
+    )
+  );
+  if (Object.keys(images).length !== expected.size) {
+    throw new Error("Thumbnail bundle does not match the catalog manifest");
+  }
+  files.mkdirSync("public/thumbs", { recursive: true });
+  for (const [name, content] of Object.entries(images)) {
+    if (!expected.delete(name)) throw new Error("Unexpected thumbnail: " + name);
+    const image = Buffer.from(content, "base64");
+    if (image.toString("ascii", 0, 4) !== "RIFF" || image.toString("ascii", 8, 12) !== "WEBP") {
+      throw new Error("Invalid WebP thumbnail: " + name);
+    }
+    files.writeFileSync("public/thumbs/" + name, image);
+  }
+}
 if (
   process.env.NEXT_PUBLIC_SUPABASE_URL &&
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&
@@ -32,11 +61,6 @@ const rows = data.map((r, i) => {
     for (let j = 0; j < a.units; j += 10)
       put(a.sha256 + "-" + j / 10, doc.units.slice(j, j + 10));
   }
-  const media = JSON.parse(
-    fs.existsSync("media/" + i + ".json")
-      ? fs.readFileSync("media/" + i + ".json")
-      : "{}",
-  );
   return {
     i,
     id,
@@ -63,7 +87,7 @@ const rows = data.map((r, i) => {
           .filter(Boolean),
       ),
     ],
-    ...(media.source_id === id ? media : {}),
+    ...(media[id]?.source_id === id ? media[id] : {}),
   };
 });
 put(

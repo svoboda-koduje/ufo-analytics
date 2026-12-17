@@ -19,3 +19,5 @@ frontend/public/archive/
 frontend/r2-stage/
 *.tsbuildinfo
 frontend/public/maplibre-worker.js
+
+frontend/public/thumbs/

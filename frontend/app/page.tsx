@@ -99,6 +99,30 @@ function Detail({ x, s, set, rows, open, back, en }: any) {
               plném rozsahu.
             </p>
           )}
+          {a?.dossier?.overview_cs && (
+            <details>
+              <summary>{en ? "Document summary (Czech)" : "Český souhrn dokumentu"}</summary>
+              <p>{en ? "Machine-generated, not expert reviewed." : "Strojový výstup bez odborné revize."}</p>
+              <p>{a.dossier.overview_cs}</p>
+              {a.dossier.context_cs && <p>{a.dossier.context_cs}</p>}
+              {a.dossier.findings?.length > 0 && (
+                <ul>
+                  {a.dossier.findings.map((finding, i) => (
+                    <li key={i}>
+                      {finding.text_cs}{" "}
+                      {finding.source_units.map((unit) => {
+                        const page = Number(unit.split(":")[1]);
+                        return Number.isInteger(page) && page >= 1 && page <= a.units
+                          ? <button key={unit} onClick={() => set({ page })}>{en ? "Page" : "Strana"} {page}</button>
+                          : null;
+                      })}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {a.dossier.limitations_cs?.map((text, i) => <p key={i}>{text}</p>)}
+            </details>
+          )}
           {a ? (
             <Reader key={a.sha256} {...{ a, r, s, set }} />
           ) : (

@@ -1,4 +1,5 @@
 import './globals.css';
+import './deep-analysis.css';
 
 export const metadata = {
   title: 'UAP/UFO Analytics',

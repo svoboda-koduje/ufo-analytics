@@ -1,0 +1,848 @@
+[
+  {
+    "id": "pocet",
+    "ok": "rozsah",
+    "q": "Kolik pozorování archiv obsahuje?",
+    "teaser": "599 spisů neznamená 599 pozorování",
+    "stmts": [
+      [
+        "gov",
+        "Katalog obsahuje PDF, videa, snímky a zvukové záznamy."
+      ],
+      [
+        "gov",
+        "Jediný spis může popisovat více incidentů. Tři archivní svazky například obsahují souhrny č. 1 až 233."
+      ]
+    ],
+    "kpis": [
+      [
+        "599",
+        "spisů v katalogu"
+      ],
+      [
+        "233",
+        "souhrnů incidentů jen ve 3 spisech"
+      ],
+      [
+        null,
+        "unikátních incidentů po deduplikaci"
+      ]
+    ],
+    "chart": "Spisy podle typu média",
+    "rows": [
+      {
+        "label": "PDF dokumenty",
+        "v": 413
+      },
+      {
+        "label": "Videozáznamy",
+        "v": 137
+      },
+      {
+        "label": "Obrazové materiály",
+        "v": 30
+      },
+      {
+        "label": "Zvukové záznamy",
+        "v": 19
+      }
+    ],
+    "limits": "Administrativní a výzkumné spisy (např. AAWSAP DIRD) žádná pozorování neobsahují. U části spisů katalog uvádí datum i místo jako N/A.",
+    "src": [
+      [
+        "38_143685_box7_Incident_Summaries_1-100",
+        "Souhrny incidentů 1–100",
+        "Mnoho incidentů v jednom spisu"
+      ],
+      [
+        "38_143685_box_Incident_Summaries_101-172",
+        "Souhrny incidentů 101–172",
+        "Pokračování souhrnů"
+      ],
+      [
+        "38_143685_box_Incident_Summaries_173-233",
+        "Souhrny incidentů 173–233",
+        "Pokračování souhrnů"
+      ]
+    ],
+    "filter": "?q=souhrny",
+    "rel": [
+      "duplicity",
+      "cas"
+    ]
+  },
+  {
+    "id": "duplicity",
+    "ok": "rozsah",
+    "q": "Které události dokládá více zdrojů?",
+    "teaser": "Tremonton 1952: spis i film",
+    "stmts": [
+      [
+        "gov",
+        "Pozorování u Tremontonu (Utah, 2. 7. 1952) dokládá spis Projektu Modrá kniha DOW-UAP-D102 i samostatný film DOW-UAP-PR159."
+      ],
+      [
+        "future",
+        "Pro celkový počet incidentů by bylo třeba porovnat spisy a ověřit, které popisují stejnou událost."
+      ],
+      [
+        "future",
+        "Incidenty s více nezávislými zdroji (dokument, film, radar) jsou pro badatele nejlepším výchozím bodem."
+      ]
+    ],
+    "kpis": [
+      [
+        "2",
+        "zdroje k události u Tremontonu"
+      ],
+      [
+        null,
+        "incidentů se 2 a více zdroji"
+      ],
+      [
+        null,
+        "incidentů s jediným zdrojem"
+      ]
+    ],
+    "chart": "Incidenty podle počtu nezávislých zdrojů",
+    "rows": [
+      {
+        "label": "1 zdroj",
+        "v": null
+      },
+      {
+        "label": "2 zdroje",
+        "v": null
+      },
+      {
+        "label": "3 a více zdrojů",
+        "v": null
+      }
+    ],
+    "limits": "Shoda data a místa nemusí znamenat tutéž událost. Každé sloučení musí jít zkontrolovat a vrátit zpět.",
+    "src": [
+      [
+        "DOW-UAP-D102-Project-Blue-Book-File-on-Tremonton-Film-Utah-1952",
+        "Spis Projektu Modrá kniha o filmu z Tremontonu, Utah, 1952",
+        "Vyšetřovací spis, 156 stran rozboru"
+      ],
+      [
+        "DOW-UAP-PR159-Historical-Film-of-Reported-UFOs-Utah-1952",
+        "Historický film hlášených UFO, Utah, 1952",
+        "Filmový záznam téže události"
+      ]
+    ],
+    "filter": "?q=Tremonton",
+    "rel": [
+      "pocet",
+      "svedci"
+    ]
+  },
+  {
+    "id": "cas",
+    "ok": "cas",
+    "q": "Kdy k pozorováním docházelo?",
+    "teaser": "Datum pozorování není datum spisu",
+    "stmts": [
+      [
+        "gov",
+        "Katalog obsahuje datované spisy od 40. let i položky bez přesného data."
+      ],
+      [
+        "future",
+        "Extrakce doplní ke každému incidentu datum samotného pozorování s přesností den, měsíc nebo rok."
+      ],
+      [
+        "future",
+        "Srovnání obou časových os ukáže, zda vrcholy odpovídají skutečným vlnám pozorování, nebo jen archivním zvyklostem."
+      ]
+    ],
+    "kpis": [
+      [
+        "1940+",
+        "nejstarší dekáda v katalogu"
+      ],
+      [
+        null,
+        "incidentů s přesným dnem"
+      ],
+      [
+        null,
+        "incidentů bez data"
+      ]
+    ],
+    "chart": "Incidenty podle dekády pozorování",
+    "rows": [
+      {
+        "label": "1940–1949",
+        "v": null
+      },
+      {
+        "label": "1950–1959",
+        "v": null
+      },
+      {
+        "label": "1960–1969",
+        "v": null
+      },
+      {
+        "label": "1970–1999",
+        "v": null
+      },
+      {
+        "label": "2000–2019",
+        "v": null
+      },
+      {
+        "label": "2020–dosud",
+        "v": null
+      }
+    ],
+    "limits": "Mnoho spisů má datum N/A. Čas se vždy vykládá v časovém pásmu původního zdroje.",
+    "src": [
+      [
+        "CIA-UAP-006-Sighting-Of-Unconventional-Aircraft",
+        "Pozorování nekonvenčního letadla (Baku, listopad 1955)",
+        "Spis s datovaným pozorováním"
+      ],
+      [
+        "18_6369445_General_1948_Vol_1",
+        "Obecné 1948, sv. 1",
+        "Datum spisu (15. 6. 1948) není datum pozorování"
+      ]
+    ],
+    "filter": "?view=timeline",
+    "rel": [
+      "vlny",
+      "inst"
+    ]
+  },
+  {
+    "id": "vlny",
+    "ok": "cas",
+    "q": "Byla období zvýšené aktivity (vlny)?",
+    "teaser": "Léto 1952 v archivu",
+    "stmts": [
+      [
+        "gov",
+        "Z července 1952 pochází spis i film z Tremontonu (2. 7.) a diplomatický spis 59_64634_711.5612 datovaný 28. 7. 1952."
+      ],
+      [
+        "future",
+        "Extrakce vyhledá dny a týdny s nadprůměrným počtem incidentů, obdobu mise „Roj / Flap“ z UAP mapy."
+      ],
+      [
+        "future",
+        "Vlna v datech může být i důsledkem zvýšené pozornosti médií a úřadů, proto karta ukazuje i počet spisů vzniklých ve stejném období."
+      ]
+    ],
+    "kpis": [
+      [
+        "3+",
+        "spisy datované červencem 1952"
+      ],
+      [
+        null,
+        "nalezených vln"
+      ],
+      [
+        null,
+        "incidentů v nejsilnější vlně"
+      ]
+    ],
+    "chart": "Incidenty podle měsíců roku 1952",
+    "rows": [
+      {
+        "label": "Květen",
+        "v": null
+      },
+      {
+        "label": "Červen",
+        "v": null
+      },
+      {
+        "label": "Červenec",
+        "v": null
+      },
+      {
+        "label": "Srpen",
+        "v": null
+      },
+      {
+        "label": "Září",
+        "v": null
+      }
+    ],
+    "limits": "Bez deduplikace by jedna událost popsaná v pěti spisech vypadala jako vlna.",
+    "src": [
+      [
+        "DOW-UAP-D102-Project-Blue-Book-File-on-Tremonton-Film-Utah-1952",
+        "Spis Projektu Modrá kniha o filmu z Tremontonu, Utah, 1952",
+        "Pozorování 2. 7. 1952"
+      ],
+      [
+        "59_64634_71156127-2852",
+        "Diplomatický spis, 28. 7. 1952",
+        "Dokument z vrcholu léta 1952"
+      ],
+      [
+        "DOW-UAP-D154-Transcript-of-a-Presentation-by-Captain-Edward-J-Ruppelt-1952",
+        "Přepis prezentace kapitána Edwarda J. Ruppelta, 1952",
+        "Dobový pohled vedoucího Modré knihy"
+      ]
+    ],
+    "filter": "?q=1952",
+    "rel": [
+      "cas",
+      "duplicity"
+    ]
+  },
+  {
+    "id": "misto",
+    "ok": "misto",
+    "q": "Kde k pozorováním docházelo?",
+    "teaser": "USA, Maďarsko, SSSR, Himálaj, Zimbabwe",
+    "stmts": [
+      [
+        "gov",
+        "Katalog obsahuje spisy o pozorováních mimo USA, např. Baku (1955), Budapešť (1956–1957), Ladak a Nepál (1968) či Harare (2008)."
+      ],
+      [
+        "future",
+        "Extrakce oddělí místo pozorování od místa vzniku dokumentu a ke každé poloze uloží přesnost: bod, město, region, nebo země."
+      ],
+      [
+        "future",
+        "Mapa incidentů pak ukáže skutečná místa událostí místo dnešních orientačních středů zemí."
+      ]
+    ],
+    "kpis": [
+      [
+        null,
+        "zemí s pozorováním"
+      ],
+      [
+        null,
+        "incidentů s polohou na úrovni města"
+      ],
+      [
+        null,
+        "incidentů bez polohy"
+      ]
+    ],
+    "chart": "Incidenty podle regionu",
+    "rows": [
+      {
+        "label": "USA",
+        "v": null
+      },
+      {
+        "label": "Evropa",
+        "v": null
+      },
+      {
+        "label": "SSSR a postsovětský prostor",
+        "v": null
+      },
+      {
+        "label": "Asie",
+        "v": null
+      },
+      {
+        "label": "Afrika",
+        "v": null
+      },
+      {
+        "label": "Moře a oceány",
+        "v": null
+      }
+    ],
+    "limits": "Současná mapa pracuje se středy zemí. Údaj jako „Western United States“ nelze bezpečně převést na bod.",
+    "src": [
+      [
+        "CIA-UAP-009-Unknown-Flying-Objects-Observed-Over-Budapest",
+        "Neznámé létající objekty pozorované nad Budapeští (1957)",
+        "Pozorování ve střední Evropě"
+      ],
+      [
+        "CIA-UAP-016-Sightings-of-Unidentified-Flying-Objects-in-Ladakh-Nepal-Sikkim-and-Bhutan",
+        "Pozorování v Ladaku, Nepálu, Sikkimu a Bhútánu (1968)",
+        "Pozorování v Himálaji"
+      ],
+      [
+        "CIA-UAP-017-Placement-on-High-Alert-Due-to-Perceived-Aggressive-Foreign-Posturing",
+        "Uvedení do vysoké pohotovosti… (Harare, 2008)",
+        "Pozorování v Africe"
+      ]
+    ],
+    "filter": "?view=map",
+    "rel": [
+      "jaderne",
+      "cas"
+    ]
+  },
+  {
+    "id": "jaderne",
+    "ok": "misto",
+    "q": "Objevují se pozorování u vojenských a jaderných objektů?",
+    "teaser": "Mise „Jaderná stopa“",
+    "stmts": [
+      [
+        "gov",
+        "Spis CIA-UAP-011 se týká zkušebního prostoru zbraní Sary-Šagan v SSSR (prosinec 1973)."
+      ],
+      [
+        "future",
+        "Extrakce u každého incidentu zaznamená typ blízkého objektu: letecká základna, jaderné zařízení, zkušební prostor, plavidlo."
+      ],
+      [
+        "future",
+        "Blízkost vojenského objektu sama nic nedokazuje: v takových místech je také víc pozorovatelů a senzorů."
+      ]
+    ],
+    "kpis": [
+      [
+        null,
+        "incidentů u vojenských objektů"
+      ],
+      [
+        null,
+        "u jaderných zařízení"
+      ],
+      [
+        null,
+        "na moři"
+      ]
+    ],
+    "chart": "Incidenty podle typu blízkého objektu",
+    "rows": [
+      {
+        "label": "Letecká základna",
+        "v": null
+      },
+      {
+        "label": "Jaderné zařízení",
+        "v": null
+      },
+      {
+        "label": "Zkušební prostor",
+        "v": null
+      },
+      {
+        "label": "Námořní plavidlo",
+        "v": null
+      }
+    ],
+    "limits": "Polohy vojenských objektů bývají v odtajněných dokumentech začerněné.",
+    "src": [
+      [
+        "CIA-UAP-011-The-Sary-Shagan-Weapons-Testing-Range",
+        "Zkušební prostor zbraní Sary-Šagan (1973)",
+        "Zájem zpravodajců o zbraňový polygon"
+      ],
+      [
+        "CIA-UAP-017-Placement-on-High-Alert-Due-to-Perceived-Aggressive-Foreign-Posturing",
+        "Uvedení do vysoké pohotovosti… (Harare, 2008)",
+        "Reakce ozbrojených složek"
+      ]
+    ],
+    "filter": "?q=Sary",
+    "rel": [
+      "misto",
+      "svedci"
+    ]
+  },
+  {
+    "id": "tvary",
+    "ok": "jevy",
+    "q": "Jaké tvary a jevy byly pozorovány?",
+    "teaser": "Od „létajících disků“ roku 1949",
+    "stmts": [
+      [
+        "gov",
+        "Už spis 342_HS1-416511228 z let 1949–1950 nese název „Létající disky 1949“."
+      ],
+      [
+        "future",
+        "Extrakce převede popisy svědků do jednotné klasifikace tvarů a zachová původní formulaci jako citaci."
+      ],
+      [
+        "future",
+        "Vývoj tvarů v čase (mise „Tvarová evoluce“) ukáže, jak se měnil slovník svědků: od disků ke světlům a „tic-tacům“."
+      ]
+    ],
+    "kpis": [
+      [
+        null,
+        "incidentů s popsaným tvarem"
+      ],
+      [
+        null,
+        "tvarových kategorií"
+      ],
+      [
+        null,
+        "bez popisu tvaru"
+      ]
+    ],
+    "chart": "Incidenty podle tvaru",
+    "rows": [
+      {
+        "label": "Disk",
+        "v": null
+      },
+      {
+        "label": "Světlo / koule",
+        "v": null
+      },
+      {
+        "label": "Válec / doutník (tic-tac)",
+        "v": null
+      },
+      {
+        "label": "Trojúhelník",
+        "v": null
+      },
+      {
+        "label": "Jiný / nejasný",
+        "v": null
+      }
+    ],
+    "limits": "Svědci popisují tvar různě. Klasifikace je strojová a u každého incidentu je vidět původní věta.",
+    "src": [
+      [
+        "342_HS1-416511228_3191-Flying-Discs-1949",
+        "Létající disky 1949",
+        "Rané označení „disk“"
+      ],
+      [
+        "CIA-UAP-005-German-Scientists-Article-on-Flying-Discs",
+        "Článek německého vědce o „létajících discích“ (1950)",
+        "Dobová technická interpretace"
+      ]
+    ],
+    "filter": "?q=disky",
+    "rel": [
+      "chovani",
+      "cas"
+    ]
+  },
+  {
+    "id": "chovani",
+    "ok": "jevy",
+    "q": "Vykazovaly objekty neobvyklé chování?",
+    "teaser": "Pět pozorovatelných znaků",
+    "stmts": [
+      [
+        "future",
+        "Extrakce označí, zda popis odpovídá některému z pěti znaků: náhlé zrychlení, vysoká rychlost bez stop, vznášení bez viditelného pohonu, nízká pozorovatelnost, pohyb mezi prostředími."
+      ],
+      [
+        "future",
+        "Karta odděluje, co svědek popsal, od toho, co potvrdil přístroj."
+      ]
+    ],
+    "kpis": [
+      [
+        null,
+        "s náhlým zrychlením"
+      ],
+      [
+        null,
+        "s pohybem vzduch–voda"
+      ],
+      [
+        null,
+        "potvrzeno přístrojem"
+      ]
+    ],
+    "chart": "Incidenty podle pozorovaného znaku",
+    "rows": [
+      {
+        "label": "Náhlé zrychlení",
+        "v": null
+      },
+      {
+        "label": "Vysoká rychlost bez stop",
+        "v": null
+      },
+      {
+        "label": "Vznášení bez pohonu",
+        "v": null
+      },
+      {
+        "label": "Nízká pozorovatelnost",
+        "v": null
+      },
+      {
+        "label": "Pohyb mezi prostředími",
+        "v": null
+      }
+    ],
+    "limits": "Odhad rychlosti a vzdálenosti pouhým okem je nespolehlivý; bez přístrojového záznamu jde jen o výpověď.",
+    "src": [
+      [
+        "CIA-UAP-006-Sighting-Of-Unconventional-Aircraft",
+        "Pozorování nekonvenčního letadla (1955)",
+        "Popis neobvyklého letu"
+      ],
+      [
+        "DOW-UAP-D165-Unresolved-Radar-Detection-North-America-2023",
+        "Unresolved Radar Detection, North America, 2023",
+        "Přístrojová detekce"
+      ]
+    ],
+    "filter": "?q=nekonvencni",
+    "rel": [
+      "svedci",
+      "tvary"
+    ]
+  },
+  {
+    "id": "svedci",
+    "ok": "svedci",
+    "q": "Kdo pozorování nahlásil a čím bylo zaznamenáno?",
+    "teaser": "Piloti, radar, film, video",
+    "stmts": [
+      [
+        "gov",
+        "Archiv obsahuje přístrojové záznamy, například nevyřešenou radarovou detekci DOW-UAP-D165 a film z Tremontonu DOW-UAP-PR159."
+      ],
+      [
+        "future",
+        "Extrakce zaznamená typ svědka (pilot, vojenský personál, policie, civilista), počet svědků a senzory (radar, IR, video, foto)."
+      ],
+      [
+        "future",
+        "Incidenty s více svědky a přístrojovým potvrzením dostanou vyšší skóre doloženosti."
+      ]
+    ],
+    "kpis": [
+      [
+        "137",
+        "videozáznamů v archivu"
+      ],
+      [
+        "30",
+        "obrazových materiálů"
+      ],
+      [
+        null,
+        "incidentů s radarem"
+      ]
+    ],
+    "chart": "Incidenty podle typu svědka",
+    "rows": [
+      {
+        "label": "Pilot / posádka",
+        "v": null
+      },
+      {
+        "label": "Vojenský personál",
+        "v": null
+      },
+      {
+        "label": "Policie",
+        "v": null
+      },
+      {
+        "label": "Civilista",
+        "v": null
+      },
+      {
+        "label": "Přístroj bez svědka",
+        "v": null
+      }
+    ],
+    "limits": "Jméno a zařazení svědka bývají v odtajněných spisech začerněné.",
+    "src": [
+      [
+        "DOW-UAP-D165-Unresolved-Radar-Detection-North-America-2023",
+        "Unresolved Radar Detection, North America, 2023",
+        "Radarová detekce"
+      ],
+      [
+        "DOW-UAP-PR159-Historical-Film-of-Reported-UFOs-Utah-1952",
+        "Historický film hlášených UFO, Utah, 1952",
+        "Filmový záznam"
+      ],
+      [
+        "LLE-UAP-PR001-Unresolved-UAP-Report-Colorado-2023",
+        "Nevyřešené hlášení UAP, Colorado, 2023",
+        "Videozáznam"
+      ]
+    ],
+    "filter": "?type=VID",
+    "rel": [
+      "chovani",
+      "vysvetleni"
+    ]
+  },
+  {
+    "id": "vysvetleni",
+    "ok": "vysv",
+    "q": "Kolik případů bylo vysvětleno?",
+    "teaser": "Ověřený stav AARO zatím chybí",
+    "stmts": [
+      [
+        "gov",
+        "V exportu chybí jednotná klasifikace závěrů AARO pro všechny spisy."
+      ],
+      [
+        "future",
+        "Pro výpočet by se u každého incidentu musel ověřit závěr a jeho vydavatel."
+      ]
+    ],
+    "kpis": [
+      [
+        "12 618",
+        "hlášení Modré knihy (kontext)"
+      ],
+      [
+        "701",
+        "z nich neidentifikováno (kontext)"
+      ],
+      [
+        null,
+        "incidentů s oficiálním závěrem"
+      ]
+    ],
+    "chart": "Oficiální závěry incidentů v archivu",
+    "rows": [
+      {
+        "label": "Letadlo",
+        "v": null
+      },
+      {
+        "label": "Balon",
+        "v": null
+      },
+      {
+        "label": "Astronomický jev",
+        "v": null
+      },
+      {
+        "label": "Nedostatek dat",
+        "v": null
+      },
+      {
+        "label": "Nevysvětleno",
+        "v": null
+      }
+    ],
+    "limits": "Závěry různých období nejsou přímo srovnatelné: Modrá kniha a AARO používaly odlišná kritéria.",
+    "src": [
+      [
+        "CIA-UAP-015-Project-Blue-Book-Special-Report-No-14-Analysis-of-Reports-of-Unidentified-Aerial-Objects",
+        "Project Blue Book, zvláštní zpráva č. 14",
+        "Statistické vyhodnocení hlášení"
+      ],
+      [
+        "CIA-UAP-002-Scientific-Advisory-Panel-on-Unidentified-Flying-Objects-Report-1952-1953",
+        "Vědecký poradní panel pro neidentifikované létající objekty, 1952–1953",
+        "Závěry vědeckého panelu"
+      ]
+    ],
+    "filter": "?q=AARO",
+    "rel": [
+      "inst",
+      "svedci"
+    ]
+  },
+  {
+    "id": "inst",
+    "ok": "inst",
+    "q": "Kdo UAP vyšetřoval a kdy?",
+    "teaser": "Od Projektu Sign po AARO",
+    "stmts": [
+      [
+        "gov",
+        "Archiv obsahuje dokumenty programu AAWSAP: prohlášení cílů (červenec 2008) a původní zakázku (září 2008)."
+      ]
+    ],
+    "kpis": [
+      [
+        null,
+        "zdrojových institucí"
+      ],
+      [
+        null,
+        "zveřejněných várek"
+      ],
+      [
+        null,
+        "spisů AAWSAP / DIRD"
+      ]
+    ],
+    "chart": "Vládní programy zkoumající UAP",
+    "timeline": false,
+    "rows": [],
+    "limits": "Některé programy (např. AATIP) nemají jednoznačně doložené datum zahájení a ukončení, proto v ose chybí.",
+    "src": [
+      [
+        "DOW-UAP-D110-AAWSAP-Statement-of-Objectives-July-2008",
+        "AAWSAP Prohlášení cílů, červenec 2008",
+        "Cíle programu"
+      ],
+      [
+        "DOW-UAP-D111-AAWSAP-Solicitation-and-Original-Order-September-2008",
+        "AAWSAP Výzva a původní zakázka, září 2008",
+        "Zadání zakázky"
+      ],
+      [
+        "DOW-UAP-D154-Transcript-of-a-Presentation-by-Captain-Edward-J-Ruppelt-1952",
+        "Přepis prezentace kapitána Edwarda J. Ruppelta, 1952",
+        "Modrá kniha zevnitř"
+      ]
+    ],
+    "filter": "?q=AAWSAP",
+    "rel": [
+      "vysvetleni",
+      "novinky"
+    ]
+  },
+  {
+    "id": "novinky",
+    "ok": "nov",
+    "q": "Co přinesla nejnovější várka?",
+    "teaser": "Release 09: +124 spisů",
+    "stmts": [
+      [
+        "gov",
+        "Níže je počet spisů v jednotlivých vládních várkách. Nejnovější várku si můžete otevřít v Badatelně."
+      ]
+    ],
+    "kpis": [
+      [
+        "+124",
+        "spisů od 15. 12. 2026"
+      ],
+      [
+        "9",
+        "várek celkem"
+      ],
+      [
+        null,
+        "nových incidentů"
+      ]
+    ],
+    "chart": "Spisy v katalogu podle várek",
+    "rows": [
+      {
+        "label": "Várky 01–07",
+        "v": 475
+      },
+      {
+        "label": "Várky 08–09",
+        "v": 124
+      }
+    ],
+    "limits": "Nové spisy mohou opakovat starší události. Deduplikace proto proběhne i zpětně.",
+    "src": [],
+    "filter": "?release=09",
+    "rel": [
+      "pocet",
+      "inst"
+    ]
+  }
+]

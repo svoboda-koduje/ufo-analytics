@@ -1,0 +1,432 @@
+.archive-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.archive-shell .work {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+.archive-header {
+  flex: 0 0 auto;
+  min-height: 60px;
+  height: auto;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.archive-brand {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.archive-brand img {
+  display: block;
+  object-fit: contain;
+}
+.archive-brand strong {
+  font-size: 20px;
+  letter-spacing: -0.025em;
+}
+.archive-header nav a {
+  background: transparent;
+  border-color: transparent;
+  white-space: nowrap;
+}
+.archive-header nav a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.archive-header .live {
+  white-space: nowrap;
+}
+.archive-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  padding: 8px clamp(12px, 3vw, 40px);
+  border-top: 1px solid var(--edge);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 12px;
+}
+.archive-footer strong {
+  color: var(--text);
+}
+.archive-footer p {
+  margin: 4px 0 0;
+}
+.archive-footer a {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+}
+.archive-footer-expanded {
+  padding-block: 24px;
+}
+.archive-visits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.archive-visits b {
+  color: var(--text);
+  font-size: 15px;
+}
+.archive-footer-expanded .archive-visits {
+  padding: 12px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+.archive-footer-expanded .archive-visits b {
+  display: block;
+  font-size: 22px;
+}
+.archive-deep {
+  height: auto;
+  min-height: 100dvh;
+}
+.archive-deep .archive-header {
+  padding-block: 4px;
+}
+.archive-deep .external-uap-map {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.archive-deep .deep-main {
+  height: auto;
+  overflow: visible;
+  flex: 1;
+}
+.deep-analysis {
+  max-width: 1440px;
+  padding: 24px clamp(12px, 3vw, 36px) 36px;
+  margin: auto;
+}
+.deep-analysis h1 {
+  font-size: clamp(26px, 3vw, 34px);
+}
+.deep-analysis h1::before {
+  content: none;
+}
+.deep-analysis h2 {
+  margin: 4px 0 0;
+}
+.deep-analysis h3 {
+  margin: 0 0 8px;
+}
+.deep-analysis p {
+  margin: 6px 0 12px;
+}
+.deep-intro {
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: clamp(14px, 2vw, 24px);
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--accent) 9%, var(--card)),
+    var(--card) 65%
+  );
+}
+.deep-intro summary {
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 700;
+  cursor: pointer;
+}
+.deep-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 12px;
+}
+.deep-intro-grid section,
+.deep-metrics > div,
+.deep-chart {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 14px;
+  background: var(--card);
+}
+.deep-intro-grid dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+.deep-intro-grid dl div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1px;
+}
+.deep-intro-grid dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.deep-intro-grid dd {
+  margin: 0;
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 650;
+}
+.deep-title,
+.deep-answer-head,
+.deep-actions,
+.deep-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.deep-title {
+  justify-content: space-between;
+  margin-block: 28px 14px;
+}
+.deep-title p {
+  color: var(--muted);
+  margin: 3px 0 0;
+}
+.deep-title button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.deep-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 0 14px;
+}
+.deep-layout {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(0, 3fr);
+  gap: 14px;
+  align-items: start;
+}
+.deep-analysis aside {
+  position: static;
+  inset: auto;
+  z-index: auto;
+}
+.deep-questions {
+  display: grid;
+  gap: 7px;
+}
+.deep-questions button {
+  display: grid;
+  gap: 3px;
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--card);
+}
+.deep-questions button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 13%, var(--card));
+}
+.deep-questions span,
+.deep-answer small,
+.deep-questions small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.deep-answer {
+  padding: clamp(14px, 2vw, 24px);
+}
+.deep-answer-head {
+  margin-bottom: 16px;
+}
+.deep-answer-head small,
+.deep-questions small {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.deep-statements {
+  display: grid;
+  gap: 5px;
+}
+.deep-statements p {
+  margin: 4px 0 8px;
+}
+.deep-source {
+  display: inline-block;
+  border-radius: 4px;
+  background: var(--raised);
+  padding: 2px 6px;
+  font-size: 11px;
+}
+.deep-source.gov {
+  color: var(--accent);
+}
+.deep-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-block: 14px;
+}
+.deep-metrics b,
+.deep-metrics span {
+  display: block;
+}
+.deep-metrics b {
+  font-size: 22px;
+  color: var(--accent);
+}
+.deep-metrics span,
+.deep-references span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.deep-bar {
+  display: grid;
+  grid-template-columns: minmax(92px, 1fr) minmax(48px, 3fr) 4ch;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0;
+  font-size: 13px;
+}
+.deep-bar progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.deep-limits {
+  display: block;
+  margin-block: 14px;
+  padding: 10px 12px;
+  background: var(--raised);
+  border-left: 3px solid var(--accent);
+}
+.deep-limits p {
+  margin: 4px 0 0;
+}
+.deep-references {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+.deep-references li {
+  display: grid;
+  gap: 3px;
+  border-bottom: 1px solid var(--edge);
+  padding: 7px 0;
+}
+.deep-references a {
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+}
+.deep-related {
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+.deep-report {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 1150px) {
+  .archive-brand-sub,
+  .archive-header .live {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .archive-header {
+    min-height: 54px;
+  }
+  .archive-brand {
+    margin-right: auto;
+  }
+  .archive-header nav {
+    justify-content: space-evenly;
+    gap: 2px;
+    height: 60px;
+    padding-inline: 4px;
+  }
+  .archive-header nav :is(a, button) {
+    min-width: 0;
+    font-size: 11px;
+    line-height: 1.2;
+    padding: 4px;
+    text-align: center;
+  }
+  .archive-header nav a {
+    display: inline-flex;
+    white-space: normal;
+    align-items: center;
+  }
+  .archive-footer {
+    margin-bottom: 60px;
+  }
+  .archive-footer:not(.archive-footer-expanded) > div:first-child {
+    display: none;
+  }
+  .deep-intro-grid,
+  .deep-layout {
+    grid-template-columns: 1fr;
+  }
+  .deep-analysis .deep-questions {
+    display: flex;
+    padding: 0;
+  }
+  .deep-questions {
+    display: flex;
+    overflow: auto;
+    scroll-snap-type: x proximity;
+  }
+  .deep-questions button {
+    flex: 0 0 min(238px, 75vw);
+    scroll-snap-align: start;
+  }
+  .deep-metrics > div {
+    padding: 8px;
+  }
+}
+@media print {
+  body,
+  .archive-deep {
+    color: #000;
+    background: #fff;
+    height: auto;
+  }
+  .archive-deep:has(.deep-report)
+    :is(
+      .archive-header,
+      .archive-footer,
+      .deep-intro,
+      .deep-title,
+      .deep-topics,
+      .deep-layout,
+      dialog
+    ),
+  .deep-report > .deep-actions {
+    display: none;
+  }
+  .deep-analysis {
+    padding: 0;
+  }
+  .deep-report {
+    color-scheme: light;
+    --card: white;
+    --edge: #bbb;
+    --accent: #02477c;
+    --muted: #333;
+    --raised: #eee;
+  }
+  .deep-report .deep-answer {
+    overflow: visible;
+  }
+  .deep-report .deep-references a {
+    text-decoration: underline;
+  }
+}

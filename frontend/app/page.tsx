@@ -4,12 +4,14 @@ import { base, key, read, fold, kinds, types } from "./data";
 import { Parallel, Photo } from "./Parallel";
 import Guide, { Cover } from "./Guide";
 import Reader from "./Reader";
+import DeepAnalysis from "./DeepAnalysis";
+import SiteFooter from "./SiteFooter";
 import dynamic from "next/dynamic";
 const Locator = dynamic(() => import("./Locator"), { ssr: false });
 const Atlas = dynamic(() => import("./Atlas"), { ssr: false });
 import { Drawer } from "vaul";
 const modes = { split: "Badatelna", grid: "Mřížka", table: "Tabulka" },
-  views = { map: "Mapa světa", timeline: "Časová osa", stats: "Statistiky" };
+  views = { map: "Mapa světa", timeline: "Časová osa", stats: "Statistiky", deep: "Hloubková analýza" };
 const topics = [
   "Přímá pozorování",
   "Videa a snímky",
@@ -203,7 +205,10 @@ export default function App() {
     [limit, N] = useState(60);
   const help = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const sync = () => S({ view: localStorage.view || "split", ...initial() });
+    const sync = () => S({
+      view: location.pathname.startsWith("/hloubkova-analyza") ? "deep" : localStorage.view || "split",
+      ...initial(),
+    });
     sync();
     B(!localStorage.seen);
     T(
@@ -243,12 +248,15 @@ export default function App() {
     Object.keys(next).forEach((k) => {
       if (next[k] == null || next[k] === "") delete next[k];
     });
+    const path = next.view === "deep" && location.pathname.startsWith("/hloubkova-analyza") ? "/hloubkova-analyza" : "/";
+    if (path !== "/") delete next.view;
+    const query = new URLSearchParams(next).toString();
     history[p.q != null || p.find != null ? "replaceState" : "pushState"](
       {},
       "",
-      "/?" + new URLSearchParams(next),
+      path + (query ? "?" + query : ""),
     );
-    S(next);
+    S(path === "/" ? next : { ...next, view: "deep" });
     if (!("doc" in p || "tab" in p || "page" in p || "find" in p)) N(60);
   }
   const [matches, M] = useState<string[]>([]),
@@ -513,13 +521,13 @@ export default function App() {
     analysis: "Rozbor",
   };
   return (
-    <main className={theme}>
-      <header className="row">
-        <h1>
-          UAP{" "}
-          <span>· {lang("Český archiv pramenů", "Czech source archive")}</span>
-        </h1>
-        <nav>
+    <div className={theme + " archive-shell" + (view === "deep" ? " archive-deep" : "")}>
+      <header className="archive-header">
+        <a className="archive-brand" href="/">
+          <img src="/logo.svg" alt="" width={49} height={49} />
+          <span><strong>UAP</strong> <span className="archive-brand-sub">· {lang("Český archiv pramenů", "Czech source archive")}</span></span>
+        </a>
+        <nav aria-label={lang("Hlavní navigace", "Main navigation")}>
           {Object.entries(
             en
               ? {
@@ -527,9 +535,12 @@ export default function App() {
                   map: "World map",
                   timeline: "Timeline",
                   stats: "Statistics",
+                  deep: "In-depth analysis",
                 }
               : { split: "Badatelna", ...views },
-          ).map(([v, l]) => (
+          ).map(([v, l]) => v === "deep" ? (
+            <a key={v} href={"/hloubkova-analyza" + (en ? "?lang=en" : "")} aria-current={view === v ? "page" : undefined}>{l}</a>
+          ) : (
             <button
               key={v}
               aria-pressed={v === "split" ? local : view === v}
@@ -539,6 +550,7 @@ export default function App() {
             </button>
           ))}
         </nav>
+        {view === "deep" && <a className="external-uap-map" href="https://svoboda-koduje.github.io/UAP_map/" target="_blank" rel="noopener noreferrer">{lang("Interaktivní mapa UAP", "Interactive UAP map")} ↗</a>}
         <button className="release" onClick={() => apply(6)}>
           Release {latest} →
         </button>
@@ -564,6 +576,11 @@ export default function App() {
           ? {lang("Jak bádat", "Research guide")}
         </button>
       </header>
+      {view === "deep" ? (
+        <main className="deep-main">
+          <DeepAnalysis rows={rows} question={s.question} select={(question) => set({ question })} guide={() => help.current?.showModal()} />
+        </main>
+      ) : <>
       <div className="row pills">
         {first && (
           <>
@@ -643,7 +660,7 @@ export default function App() {
         </button>
         <b>{list.length} spisů</b>
       </div>
-      <div className="work">
+      <main className="work">
         {s.topic && (
           <button onClick={() => set({ topic: null })}>
             {topicNames[s.topic - 1]} ·{" "}
@@ -733,7 +750,7 @@ export default function App() {
             {view === "split" && detail}
           </div>
         )}
-      </div>
+      </main>
       <Drawer.Root open={filters} onOpenChange={D}>
         <Drawer.Portal>
           <Drawer.Overlay className="veil" />
@@ -758,11 +775,13 @@ export default function App() {
           </Drawer.Content>
         </Drawer.Portal>
       </Drawer.Root>
+      </>}
       <dialog ref={help}>
         <button onClick={() => help.current.close()}>Zavřít ×</button>
         <Guide en={en} />
       </dialog>
-    </main>
+      <SiteFooter en={en} expanded={view === "deep"} />
+    </div>
   );
 }
 function Preview({ y }: any) {

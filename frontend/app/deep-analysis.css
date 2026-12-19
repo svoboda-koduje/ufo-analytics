@@ -284,17 +284,160 @@
   color: var(--muted);
   font-size: 13px;
 }
+.deep-lead {
+  font-size: 17px;
+  line-height: 1.55;
+}
+.deep-analysis .deep-body p {
+  line-height: 1.6;
+  margin: 0 0 12px;
+  max-width: 82ch;
+}
+.deep-cite {
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.82em;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.deep-cite:hover {
+  text-decoration: underline;
+}
+.deep-chart {
+  margin: 14px 0;
+}
+.deep-chart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 14px;
+  margin-bottom: 8px;
+}
+.deep-chart > small,
+.deep-note,
+.deep-example-group h4 small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.deep-legend {
+  display: inline-flex;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.deep-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 2px;
+  background: var(--accent);
+  vertical-align: -1px;
+}
+.deep-legend .s1::before,
+.deep-track.s1 i {
+  background: color-mix(in srgb, var(--accent) 45%, var(--muted));
+}
 .deep-bar {
   display: grid;
-  grid-template-columns: minmax(92px, 1fr) minmax(48px, 3fr) 4ch;
+  grid-template-columns: minmax(120px, 1.3fr) repeat(var(--cols, 1), minmax(60px, 2fr));
   align-items: center;
   gap: 10px;
   margin: 5px 0;
   font-size: 13px;
+  break-inside: avoid;
 }
-.deep-bar progress {
+.deep-track {
+  display: grid;
+  grid-template-columns: 1fr 6ch;
+  align-items: center;
+  gap: 6px;
+}
+.deep-track i {
+  display: block;
+  height: 10px;
+  min-width: 1px;
+  border-radius: 3px;
+  background: var(--accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.deep-track b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.deep-cases ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0 0 14px;
+}
+.deep-cases li {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--card);
+  break-inside: avoid;
+}
+.deep-cases li span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.deep-examples,
+.deep-clusters,
+.deep-cases {
+  margin-top: 18px;
+}
+.deep-example-group {
+  margin-bottom: 12px;
+  break-inside: avoid;
+}
+.deep-example-group h4 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+.deep-examples blockquote {
+  margin: 4px 0 6px;
+  padding: 4px 0 4px 12px;
+  border-left: 2px solid var(--edge);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.deep-examples cite {
+  font-style: normal;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.deep-clusters table,
+.deep-table {
   width: 100%;
-  accent-color: var(--accent);
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.deep-clusters :is(th, td),
+.deep-table :is(th, td) {
+  text-align: left;
+  vertical-align: top;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--edge);
+}
+.deep-sources {
+  margin-block: 12px;
+}
+.deep-sources summary {
+  cursor: pointer;
+  font-weight: 650;
 }
 .deep-limits {
   display: block;
@@ -408,6 +551,10 @@
   }
 }
 @media print {
+  @page {
+    size: A4;
+    margin: 18mm 17mm 20mm;
+  }
   body,
   .archive-deep {
     color: #000;
@@ -429,21 +576,167 @@
   }
   .deep-analysis {
     padding: 0;
+    max-width: none;
   }
   .deep-report {
     display: block;
     color-scheme: light;
     --card: white;
-    --edge: #bbb;
+    --edge: #c8c8c8;
     --accent: #02477c;
-    --muted: #333;
-    --raised: #eee;
+    --muted: #444;
+    --raised: #f1f3f5;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #000;
+  }
+  .deep-report :is(h1, h2, h3, h4, small, figcaption, table, .deep-metrics, .deep-kicker) {
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .deep-report h2 {
+    font-size: 16pt;
+    margin: 0 0 8pt;
+    break-after: avoid;
+  }
+  .deep-report h3 {
+    font-size: 12pt;
+    margin: 12pt 0 6pt;
+    break-after: avoid;
+  }
+  .deep-report p,
+  .deep-report .deep-body p {
+    margin: 0 0 7pt;
+    max-width: none;
+    text-align: justify;
+    orphans: 3;
+    widows: 3;
+  }
+  .deep-report .deep-lead {
+    font-size: 11.5pt;
+    font-style: italic;
+  }
+  .deep-chapter {
+    break-before: page;
+  }
+  .deep-cover {
+    min-height: 240mm;
+    display: flex;
+    flex-direction: column;
+  }
+  .deep-cover h1 {
+    font-size: 26pt;
+    line-height: 1.15;
+    margin: 40mm 0 10pt;
+  }
+  .deep-cover h1::before {
+    content: none;
+  }
+  .deep-kicker {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 9pt;
+  }
+  .deep-subtitle {
+    font-size: 13pt;
+    color: var(--muted);
+  }
+  .deep-cover dl {
+    display: grid;
+    gap: 4pt;
+    margin: 16pt 0 24pt;
+    padding: 10pt 0;
+    border-block: 1px solid var(--edge);
+  }
+  .deep-cover dl div {
+    display: grid;
+    grid-template-columns: 30mm 1fr;
+  }
+  .deep-cover dt {
+    color: var(--muted);
+  }
+  .deep-cover dd {
+    margin: 0;
+  }
+  .deep-toc li {
+    margin: 2pt 0;
   }
   .deep-report .deep-answer {
+    padding: 0;
     overflow: visible;
-    margin-bottom: 12px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
   }
-  .deep-report .deep-references a {
-    text-decoration: underline;
+  .deep-report .deep-answer-head {
+    margin-bottom: 8pt;
+  }
+  .deep-report .deep-answer-head small {
+    color: var(--accent);
+  }
+  .deep-report .deep-metrics {
+    margin-block: 8pt 12pt;
+    gap: 6pt;
+  }
+  .deep-report .deep-metrics > div,
+  .deep-report .deep-chart,
+  .deep-report .deep-cases li {
+    padding: 6pt 8pt;
+    border-radius: 4pt;
+  }
+  .deep-report .deep-metrics b {
+    font-size: 15pt;
+  }
+  .deep-report .deep-metrics span {
+    font-size: 8.5pt;
+  }
+  .deep-report .deep-chart {
+    break-inside: avoid;
+    font-size: 9pt;
+  }
+  .deep-report .deep-bar {
+    margin: 2pt 0;
+    font-size: 8.5pt;
+  }
+  .deep-report .deep-track i {
+    height: 7pt;
+  }
+  .deep-report .deep-cases li span,
+  .deep-report .deep-examples blockquote {
+    font-size: 9.5pt;
+  }
+  .deep-ref {
+    color: var(--accent);
+    font-size: 8.5pt;
+    white-space: nowrap;
+  }
+  .deep-report .deep-limits {
+    break-inside: avoid;
+    font-size: 9.5pt;
+  }
+  .deep-report .deep-clusters table,
+  .deep-table {
+    font-size: 8.5pt;
+  }
+  .deep-table tr {
+    break-inside: avoid;
+  }
+  .deep-findings li {
+    margin-bottom: 6pt;
+  }
+  .deep-bibliography ol {
+    padding-left: 8mm;
+    font-size: 8.5pt;
+    line-height: 1.4;
+  }
+  .deep-bibliography li {
+    margin-bottom: 5pt;
+    break-inside: avoid;
+  }
+  .deep-url {
+    word-break: break-all;
+    color: var(--muted);
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import questions from "./analysis-cards.json";
 
 const topics = {
@@ -49,8 +49,24 @@ export default function DeepAnalysis({
 }) {
   const [topic, setTopic] = useState("vse");
   const [saved, setSaved] = useState<string[]>([]);
-  const [report, setReport] = useState(false);
+  const [report, setReport] = useState<"closed" | "preparing" | "ready">(
+    "closed",
+  );
+  const reportDialog = useRef<HTMLDialogElement>(null);
   const [copied, setCopied] = useState("");
+
+  useEffect(() => {
+    if (report !== "preparing") return;
+    // Let the browser paint the dialog before rendering all selected answers.
+    let readyFrame = 0;
+    const openingFrame = requestAnimationFrame(() => {
+      readyFrame = requestAnimationFrame(() => setReport("ready"));
+    });
+    return () => {
+      cancelAnimationFrame(openingFrame);
+      cancelAnimationFrame(readyFrame);
+    };
+  }, [report]);
   const active = questions.find((card) => card.id === question) || questions[0];
   const releases = Array.from(new Set(rows.map((row) => row.release))).sort();
   const latest = releases.at(-1);
@@ -288,7 +304,14 @@ export default function DeepAnalysis({
             výzkum.
           </p>
         </div>
-        <button disabled={!saved.length} onClick={() => setReport(true)}>
+        <button
+          disabled={!saved.length}
+          aria-haspopup="dialog"
+          onClick={() => {
+            reportDialog.current?.showModal();
+            setReport("preparing");
+          }}
+        >
           Sestavit zprávu (PDF) · {saved.length}
         </button>
       </div>
@@ -331,12 +354,32 @@ export default function DeepAnalysis({
         </aside>
         {answer(active, true)}
       </div>
-      {report && (
+      <dialog
+        ref={reportDialog}
+        className="deep-report-dialog"
+        aria-labelledby="deep-report-title"
+        aria-describedby="deep-report-status"
+        onClose={() => setReport("closed")}
+      >
+        <h2 id="deep-report-title">Badatelská zpráva</h2>
+        <p id="deep-report-status" role="status">
+          {report === "ready"
+            ? `Zpráva je připravená. Počet zahrnutých otázek: ${saved.length}. V dialogu tisku zvolte „Uložit jako PDF“.`
+            : "Připravuji zprávu z vybraných otázek…"}
+        </p>
+        <div className="deep-actions">
+          <button onClick={() => reportDialog.current?.close()}>Zavřít</button>
+          <button
+            className="primary"
+            disabled={report !== "ready"}
+            onClick={() => window.print()}
+          >
+            Tisk / uložit jako PDF
+          </button>
+        </div>
+      </dialog>
+      {report === "ready" && (
         <div className="deep-report">
-          <div className="deep-actions">
-            <button onClick={() => setReport(false)}>Zavřít zprávu</button>
-            <button onClick={() => print()}>Tisk / uložit jako PDF</button>
-          </div>
           <h2>Badatelská zpráva · UAP</h2>
           {saved.map((id) =>
             answer(

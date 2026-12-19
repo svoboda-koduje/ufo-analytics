@@ -329,9 +329,24 @@
   padding-top: 12px;
 }
 .deep-report {
-  display: grid;
-  gap: 12px;
-  margin-top: 24px;
+  display: none;
+}
+.deep-report-dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: clamp(16px, 4vw, 24px);
+}
+.deep-report-dialog h2 {
+  margin: 0;
+}
+.deep-report-dialog p {
+  margin-block: 10px 18px;
+}
+.deep-report-dialog .deep-actions {
+  justify-content: flex-end;
+}
+.deep-report-dialog button:disabled {
+  cursor: default;
+  opacity: 0.6;
 }
 
 @media (max-width: 1150px) {
@@ -409,13 +424,14 @@
       .deep-layout,
       dialog
     ),
-  .deep-report > .deep-actions {
+  .deep-report-dialog::backdrop {
     display: none;
   }
   .deep-analysis {
     padding: 0;
   }
   .deep-report {
+    display: block;
     color-scheme: light;
     --card: white;
     --edge: #bbb;
@@ -425,6 +441,7 @@
   }
   .deep-report .deep-answer {
     overflow: visible;
+    margin-bottom: 12px;
   }
   .deep-report .deep-references a {
     text-decoration: underline;

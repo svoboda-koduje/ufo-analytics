@@ -3,846 +3,356 @@
     "id": "pocet",
     "ok": "rozsah",
     "q": "Kolik pozorování archiv obsahuje?",
-    "teaser": "599 spisů neznamená 599 pozorování",
-    "stmts": [
-      [
-        "gov",
-        "Katalog obsahuje PDF, videa, snímky a zvukové záznamy."
-      ],
-      [
-        "gov",
-        "Jediný spis může popisovat více incidentů. Tři archivní svazky například obsahují souhrny č. 1 až 233."
-      ]
+    "teaser": "{totals.records} spisů, {totals.events} stránkových záznamů",
+    "lead": "Archiv obsahuje {totals.records} spisů, ale pozorování je v nich mnohem víc. Strojový rozbor {totals.analyzedDocs} spisů o {totals.pdfPages} stranách zachytil {totals.events} stránkových záznamů o pozorovaných jevech. Spis tedy není totéž co incident: jeden svazek může obsahovat stovky hlášení, jiný ani jedno.",
+    "body": [
+      "Katalog tvoří {totals.media.PDF} dokumentů PDF, {totals.media.VID} videozáznamů, {totals.media.IMG} snímků a {totals.media.AUD} zvukových záznamů od {totals.agencies} vládních institucí. Podle obsahové kategorie českého rozboru se {category.pozorovani} spisů týká přímo pozorování, {category.administrativa} spisů je administrativních (korespondence, smlouvy, směrnice), {category.vyzkum} výzkumných (zejména referenční studie programu AAWSAP) a {category.historie} historických. {category.nezařazeno} spisů z nejnovějších várek zatím kategorii nemá.",
+      "Největší část hlášení soustřeďuje několik sběrných spisů. Úvodní zpráva Projektu Sign z roku 1948 eviduje v tabulkách 100 hlášení z let 1947–1948 [[DOW-UAP-D097#3]]. Spis ze základny Sandia v Novém Mexiku obsahuje 209 pozorování „zelených koulí“, disků a ohnivých koulí z let 1948–1950 [[DOW-UAP-D017#23]]. Tři archivní krabice „Incident Summaries“ přinášejí 233 číslovaných souhrnů incidentů, mezi nimi červencová hlášení z roku 1947 z Muroc Army Air Field a z Portlandu [[38_143685_box7_Incident_Summaries_1-100#2]]. Naopak 38 referenčních studií DIRD programu AAWSAP žádné konkrétní pozorování nepopisuje.",
+      "Ze {totals.events} stránkových záznamů má datum jen {totals.datedEvents}. Záznamy nejsou unikátní incidenty: tentýž případ se v jednom spisu často opakuje ve formuláři, v interním souhrnu, v korespondenci i v novinovém výstřižku. Případ Kennetha Arnolda z 24. června 1947 se například objevuje v souhrnech incidentů, ve spisech FBI, v analýzách letectva i ve Zvláštní zprávě č. 14 [[38_143685_box7_Incident_Summaries_1-100#37]] [[CIA-UAP-015#11]]. Mezi záznamy jsou také provozní pozorování, například úlomky a částice kolem kosmické lodi v debriefinzích misí Gemini [[NASA-UAP-D016#46]].",
+      "Jak číst čísla v této zprávě: u tematických ukazatelů uvádíme dva údaje. Počet spisů říká, jak široce je téma v archivu doloženo. Počet stránkových záznamů říká, jak často se v textech opakuje. U každého ukazatele jsou doslovné příklady s číslem strany, takže lze každé tvrzení ověřit v Badatelně."
     ],
     "kpis": [
-      [
-        "599",
-        "spisů v katalogu"
-      ],
-      [
-        "233",
-        "souhrnů incidentů jen ve 3 spisech"
-      ],
-      [
-        null,
-        "unikátních incidentů po deduplikaci"
-      ]
+      ["{totals.records}", "spisů v katalogu"],
+      ["{totals.events}", "stránkových záznamů o pozorováních"],
+      ["{totals.pdfPages}", "přeložených a rozebraných stran PDF"]
     ],
-    "chart": "Spisy podle typu média",
-    "rows": [
-      {
-        "label": "PDF dokumenty",
-        "v": 413
-      },
-      {
-        "label": "Videozáznamy",
-        "v": 137
-      },
-      {
-        "label": "Obrazové materiály",
-        "v": 30
-      },
-      {
-        "label": "Zvukové záznamy",
-        "v": 19
-      }
+    "charts": [
+      { "title": "Spisy podle typu média", "source": "media" },
+      { "title": "Spisy podle obsahu", "source": "categories" }
     ],
-    "limits": "Administrativní a výzkumné spisy (např. AAWSAP DIRD) žádná pozorování neobsahují. U části spisů katalog uvádí datum i místo jako N/A.",
-    "src": [
-      [
-        "38_143685_box7_Incident_Summaries_1-100",
-        "Souhrny incidentů 1–100",
-        "Mnoho incidentů v jednom spisu"
-      ],
-      [
-        "38_143685_box_Incident_Summaries_101-172",
-        "Souhrny incidentů 101–172",
-        "Pokračování souhrnů"
-      ],
-      [
-        "38_143685_box_Incident_Summaries_173-233",
-        "Souhrny incidentů 173–233",
-        "Pokračování souhrnů"
-      ]
+    "cases": [
+      { "ref": "DOW-UAP-D097#3", "title": "Projekt Sign, úvodní zpráva (1948)", "text": "Tabulkové přehledy hlášení č. 1–100 s datem, místem, počtem objektů, platformou pozorování, manévry, barvou, tvarem, zvukem a rychlostí. Mnoho buněk zůstává nevyplněných." },
+      { "ref": "DOW-UAP-D017#23", "title": "UAP hlášené u základny Sandia (1948–1950)", "text": "Registr 209 krátkých hlášení zelených koulí, disků a ohnivých koulí u nástupce projektu Manhattan, doplněný laboratorními rozbory prachu." },
+      { "ref": "38_143685_box7_Incident_Summaries_1-100#2", "title": "Souhrny incidentů 1–100", "text": "Formuláře „Check-List – Unidentified Flying Objects“ s výpověďmi svědků, mimo jiné z Muroc AAF a Portlandu z července 1947." }
     ],
+    "limits": "Počet stránkových záznamů není počet unikátních pozorování; deduplikace napříč spisy dosud neproběhla. {totals.untranslatedRecords} spisů z várek 08 a 09 zatím nemá český rozbor, a do tematických počtů proto nevstupuje.",
     "filter": "?q=souhrny",
-    "rel": [
-      "duplicity",
-      "cas"
-    ]
+    "rel": ["duplicity", "cas"]
   },
   {
     "id": "duplicity",
     "ok": "rozsah",
     "q": "Které události dokládá více zdrojů?",
-    "teaser": "Tremonton 1952: spis i film",
-    "stmts": [
-      [
-        "gov",
-        "Pozorování u Tremontonu (Utah, 2. 7. 1952) dokládá spis Projektu Modrá kniha DOW-UAP-D102 i samostatný film DOW-UAP-PR159."
-      ],
-      [
-        "future",
-        "Pro celkový počet incidentů by bylo třeba porovnat spisy a ověřit, které popisují stejnou událost."
-      ],
-      [
-        "future",
-        "Incidenty s více nezávislými zdroji (dokument, film, radar) jsou pro badatele nejlepším výchozím bodem."
-      ]
+    "teaser": "{dup.multiSource} událostí ve více spisech",
+    "lead": "Podle shody přesného data a místa v katalogu popisuje {dup.multiSource} událostí více než jeden spis. Nejbohatší kombinaci pramenů (film, vyšetřovací spis Modré knihy a hodnocení vědeckého panelu CIA) má pozorování u Tremontonu v Utahu 2. července 1952.",
+    "body": [
+      "Praporčík amerického námořnictva Delbert C. Newhouse, specialista na fotografii, natočil u Tremontonu ruční kamerou Bell & Howell 12 až 14 jasných objektů podobného tvaru. Jeden z nich se oddělil, obrátil kurz a zmizel; letadla, ptáky ani balóny přitom svědek na obloze neviděl [[DOW-UAP-D102#5]]. Film podle oficiální anotace neměl pevné referenční body, a proto nevedl k jednoznačnému závěru [[DOW-UAP-PR159]]. Ke 156stránkovému spisu Modré knihy se dochoval i samotný film. Spis obsahuje formulářové záznamy, meteorologické podklady a výpočty úhlové rychlosti (2,3° za sekundu); jeden z hodnotících listů označuje pohyb objektů za „řízený let“ [[DOW-UAP-D102#41]].",
+      "Hodnocení nebyla jednotná. Ve spisu se jako pracovní vysvětlení střídají fata morgána a tažní ptáci [[DOW-UAP-D102#2]], polštářové balóny [[DOW-UAP-D102#29]] a nakonec rackové, kteří měli být rozpoznáni na více políčkách původního filmu [[DOW-UAP-D102#65]]. Fotointerpretační laboratoř námořnictva (P.I.L.) dospěla k závěru, že nešlo o ptáky, balóny ani letadla a že objekty samy svítily. Robertsonův panel CIA s tím nesouhlasil: pohyb, velikost a jas objektů podle něj silně nasvědčovaly ptákům a odraz slunce mohl vzniknout i bez „blikání“ [[CIA-UAP-002#22]].",
+      "Druhým silným příkladem jsou noci z 19. na 20. a z 26. července 1952 nad Washingtonem. Neidentifikované radarové cíle současně zachytili řídící letového provozu na Washington National Airport, středisko řízení letového provozu (ARTCC) a personál základny Andrews. K tomu přibyla vizuální hlášení posádek a pozemního personálu [[DOW-UAP-D216]] [[DOW-UAP-D215]] [[DOW-UAP-D225]]. Na události navazuje tisková konference generála Samforda z 29. července, dochovaná jako přepis i jako zvukový záznam [[DOW-UAP-D267]] [[DOW-UAP-PR171]].",
+      "Shoda data a místa je teprve první krok. Ve {dup.docsWithRelated} katalogových záznamech uvádí vládní portál související spisy. Většinou však jde o tematické řady (například 38 studií DIRD), nikoli o tutéž událost. Skupiny v tabulce níže je proto třeba číst jako kandidáty na sloučení, které musí badatel ověřit."
     ],
     "kpis": [
-      [
-        "2",
-        "zdroje k události u Tremontonu"
-      ],
-      [
-        null,
-        "incidentů se 2 a více zdroji"
-      ],
-      [
-        null,
-        "incidentů s jediným zdrojem"
-      ]
+      ["{dup.multiSource}", "událostí doložených dvěma a více spisy"],
+      ["{dup.singleSource}", "událostí s jediným spisem"],
+      ["{dup.exactEvents}", "událostí s přesným datem a místem"]
     ],
-    "chart": "Incidenty podle počtu nezávislých zdrojů",
-    "rows": [
-      {
-        "label": "1 zdroj",
-        "v": null
-      },
-      {
-        "label": "2 zdroje",
-        "v": null
-      },
-      {
-        "label": "3 a více zdrojů",
-        "v": null
-      }
+    "charts": [
+      { "title": "Události podle počtu spisů, které je popisují", "source": "dup.histogram" }
     ],
-    "limits": "Shoda data a místa nemusí znamenat tutéž událost. Každé sloučení musí jít zkontrolovat a vrátit zpět.",
-    "src": [
-      [
-        "DOW-UAP-D102-Project-Blue-Book-File-on-Tremonton-Film-Utah-1952",
-        "Spis Projektu Modrá kniha o filmu z Tremontonu, Utah, 1952",
-        "Vyšetřovací spis, 156 stran rozboru"
-      ],
-      [
-        "DOW-UAP-PR159-Historical-Film-of-Reported-UFOs-Utah-1952",
-        "Historický film hlášených UFO, Utah, 1952",
-        "Filmový záznam téže události"
-      ]
+    "clusters": true,
+    "cases": [
+      { "ref": "DOW-UAP-D102#5", "title": "Tremonton, Utah, 2. 7. 1952: spis Modré knihy", "text": "Výpověď svědka, výpočty úhlové rychlosti a rozporná hodnocení (ptáci, balóny, rackové) v jednom 156stránkovém spisu." },
+      { "ref": "DOW-UAP-PR159", "title": "Tremonton: digitalizovaný film", "text": "16mm kopie barevného filmu Kodachrome; od 55. sekundy navazuje nesouvisející záběr předvádění šicích strojů." },
+      { "ref": "CIA-UAP-002#22", "title": "Robertsonův panel o filmu z Tremontonu", "text": "Střet výkladu fotolaboratoře námořnictva (samosvítící objekty) a panelu (ptáci a odrazy Slunce)." }
     ],
+    "limits": "Shoda data a místa nemusí znamenat tutéž událost. Spisy bez přesného data (např. „Late 2025“) a administrativní či výzkumné spisy do porovnání nevstupují. Každé sloučení musí jít zkontrolovat a vrátit zpět.",
     "filter": "?q=Tremonton",
-    "rel": [
-      "pocet",
-      "svedci"
-    ]
+    "rel": ["pocet", "vlny"]
   },
   {
     "id": "cas",
     "ok": "cas",
     "q": "Kdy k pozorováním docházelo?",
-    "teaser": "Datum pozorování není datum spisu",
-    "stmts": [
-      [
-        "gov",
-        "Katalog obsahuje datované spisy od 40. let i položky bez přesného data."
-      ],
-      [
-        "future",
-        "Extrakce doplní ke každému incidentu datum samotného pozorování s přesností den, měsíc nebo rok."
-      ],
-      [
-        "future",
-        "Srovnání obou časových os ukáže, zda vrcholy odpovídají skutečným vlnám pozorování, nebo jen archivním zvyklostem."
-      ]
+    "teaser": "Dvě časové osy: spisy a pozorování",
+    "lead": "Archiv má dvě časové osy, které se nekryjí. Podle katalogového data převažují spisy z let 2020–2026 ({time.since2020docs} spisů). Nejvíce datovaných pozorování na stránkách dokumentů však pochází z let 1947–1948 ({time.events1947_48} záznamů).",
+    "body": [
+      "Katalogové datum je uvedeno s přesností na den u {time.exactDayDocs} spisů, u {time.undatedDocs} spisů chybí úplně. Nejstarší rok v katalogu je {time.earliestYear}. Nejvíce spisů má rok {time.peakDocYear} ({time.peakDocYearCount}), díky letní vlně hlášení nad Washingtonem a memorandům CIA, která na ni reagovala.",
+      "Stránkové záznamy ukazují jiný obraz: nejvíce datovaných pozorování připadá na rok {time.peakEventYear} ({time.peakEventYearCount} záznamů). Jde o první americkou vlnu „létajících disků“ v létě 1947. Hlášení z Muroc Army Air Field, z Portlandu i případ pilota Kennetha Arnolda u Mount Rainier zachycují souhrny incidentů [[38_143685_box7_Incident_Summaries_1-100#37]] a tabulky Projektu Sign [[DOW-UAP-D097#3]]. Šedesátá léta mají {time.decade1960.events} datovaných záznamů, z velké části z debriefingů posádek Gemini, které popisují světla, částice a úlomky kolem lodi [[NASA-UAP-D016#46]].",
+      "Moderní část archivu tvoří hlavně hlášení vojenských misí (MISREP) a videa infračervených senzorů z let 2019–2025, předaná úřadu AARO. Ta zpravidla nesou jen rok nebo měsíc, protože přesné časy a polohy jsou z bezpečnostních důvodů začerněné.",
+      "Rozložení tedy neodráží četnost jevu, ale historii vládního zájmu: kdy úřady hlášení sbíraly (1947–1969 Projekty Sign, Grudge a Modrá kniha, 2008–2012 AAWSAP, od roku 2022 AARO) a co se rozhodly zveřejnit. Desetiletí 1970–1999 zastupuje jen {time.decade1970.docs} + {time.decade1980.docs} + {time.decade1990.docs} spisů. To odpovídá období po ukončení Modré knihy v roce 1969, kdy nepůsobil žádný veřejně známý stálý program."
     ],
     "kpis": [
-      [
-        "1940+",
-        "nejstarší dekáda v katalogu"
-      ],
-      [
-        null,
-        "incidentů s přesným dnem"
-      ],
-      [
-        null,
-        "incidentů bez data"
-      ]
+      ["{time.earliestYear}", "nejstarší rok v katalogu"],
+      ["{time.exactDayDocs}", "spisů s datem přesným na den"],
+      ["{time.datedEvents}", "datovaných stránkových záznamů"]
     ],
-    "chart": "Incidenty podle dekády pozorování",
-    "rows": [
-      {
-        "label": "1940–1949",
-        "v": null
-      },
-      {
-        "label": "1950–1959",
-        "v": null
-      },
-      {
-        "label": "1960–1969",
-        "v": null
-      },
-      {
-        "label": "1970–1999",
-        "v": null
-      },
-      {
-        "label": "2000–2019",
-        "v": null
-      },
-      {
-        "label": "2020–dosud",
-        "v": null
-      }
+    "charts": [
+      { "title": "Spisy a datovaná pozorování podle desetiletí", "source": "time.decades", "series": ["docs", "events"] }
     ],
-    "limits": "Mnoho spisů má datum N/A. Čas se vždy vykládá v časovém pásmu původního zdroje.",
-    "src": [
-      [
-        "CIA-UAP-006-Sighting-Of-Unconventional-Aircraft",
-        "Pozorování nekonvenčního letadla (Baku, listopad 1955)",
-        "Spis s datovaným pozorováním"
-      ],
-      [
-        "18_6369445_General_1948_Vol_1",
-        "Obecné 1948, sv. 1",
-        "Datum spisu (15. 6. 1948) není datum pozorování"
-      ]
+    "cases": [
+      { "ref": "38_143685_box7_Incident_Summaries_1-100#37", "title": "Kenneth Arnold, Mount Rainier, 24. 6. 1947", "text": "Řetěz devíti objektů bez zřetelných ocasních ploch letících od severu k jihu: případ, který odstartoval éru „létajících disků“." },
+      { "ref": "NASA-UAP-D016#46", "title": "Gemini 4, debriefing posádky (1965)", "text": "Po oddělení od nosné rakety posádka popisuje velké množství částic kolem lodi, „jako let sněhovou bouří“." }
     ],
+    "limits": "Datum spisu není datum pozorování. Spis z roku 1952 může popisovat událost z roku 1947 a naopak. Čas se vždy vykládá v časovém pásmu původního zdroje.",
     "filter": "?view=timeline",
-    "rel": [
-      "vlny",
-      "inst"
-    ]
+    "rel": ["vlny", "inst"]
   },
   {
     "id": "vlny",
     "ok": "cas",
     "q": "Byla období zvýšené aktivity (vlny)?",
-    "teaser": "Léto 1952 v archivu",
-    "stmts": [
-      [
-        "gov",
-        "Z července 1952 pochází spis i film z Tremontonu (2. 7.) a diplomatický spis 59_64634_711.5612 datovaný 28. 7. 1952."
-      ],
-      [
-        "future",
-        "Extrakce vyhledá dny a týdny s nadprůměrným počtem incidentů, obdobu mise „Roj / Flap“ z UAP mapy."
-      ],
-      [
-        "future",
-        "Vlna v datech může být i důsledkem zvýšené pozornosti médií a úřadů, proto karta ukazuje i počet spisů vzniklých ve stejném období."
-      ]
+    "teaser": "Léto 1952: {time.summer1952docs} spisů",
+    "lead": "Ano. Nejvýraznější vlnou v archivu je léto 1952: na červenec připadá {time.jul1952docs} a na srpen {time.aug1952docs} spisů s datem pozorování, převážně z Washingtonu, Marylandu a Virginie. Druhou vlnou je léto 1947 a samostatný shluk tvoří „zelené ohnivé koule“ u jaderných zařízení v Novém Mexiku v letech 1948–1950.",
+    "body": [
+      "Washingtonská vlna začíná hlášeními civilních posádek společnosti National Airlines 10. a 13. července 1952 jižně od Quantica [[DOW-UAP-D219]] [[DOW-UAP-D223]]. V noci z 19. na 20. července zaznamenali řídící na Washington National Airport pět neidentifikovaných radarových cílů poblíž základny Andrews. Středisko ARTCC hlásilo odpovídající cíle a personál základny tři vizuální pozorování [[DOW-UAP-D216]]. Zpráva z Andrews zároveň uvádí, že si vizuální popisy odporovaly a část svědků považovala světla za hvězdy; jediným „pozitivním“ hlášením nazývá radar [[DOW-UAP-D215]].",
+      "Druhý víkend, 26. července, se radarové návraty na ARTCC a Andrews Approach Control opakovaly [[DOW-UAP-D225]]. Hlášení přicházela i z Langley AFB a z Newport News, kde neznámé cíle zachytila také radarová jednotka 1909-7 AC&W [[DOW-UAP-D222]] [[DOW-UAP-D250]]. Do srpna pak spisy Modré knihy evidují desítky dalších hlášení: oranžové koule nad jihovýchodním Washingtonem, světlo nad Pentagonem nebo formaci tří oranžových objektů nad Suffolkem [[DOW-UAP-D256]] [[DOW-UAP-D247]] [[DOW-UAP-D263]].",
+      "Letectvo 29. července svolalo tiskovou konferenci. Generálmajor John A. Samford na ní uvedl, že letectvo nenašlo vzorec naznačující hrozbu a že nedávná hlášení nejspíše souvisela s přírodními či atmosférickými jevy, nikoli s letouny nebo střelami. Novináři se ptali mimo jiné na teplotní inverze. Samford zároveň připustil, že část hlášení zůstává nevyřešená, hlavně pro nedostatek dat vhodných k analýze [[DOW-UAP-D267]]. Současně se tématem začala zabývat CIA. Memorandum z 1. srpna uvádí 1 000 až 2 000 hlášení u ATIC a méně než 100 věrohodných nevysvětlených [[CIA-UAP-D026]]. Briefing ze 14. srpna počítá asi 1 500 hlášení od roku 1947, z toho 250 jen za červenec 1952, a přibližně 20 % nevysvětlených. Úřad OSI po vlastním šetření žádné další kroky nedoporučil [[CIA-UAP-D027]]. Vlna vedla až ke svolání Robertsonova panelu v lednu 1953 [[CIA-UAP-D024]].",
+      "Vlna z léta 1947 je doložena hlavně souhrny incidentů. Ty zachycují oddělená svědectví o stříbrných discích, koulích a oválech z Muroc AAF a z Portlandu ze 4. července 1947, často s odhady výšky a rychlosti [[38_143685_box7_Incident_Summaries_1-100#13]]. V Portlandu hlásilo pět policistů disky nad různými částmi města během jedné až dvou minut [[DOW-UAP-D094#13]].",
+      "Vlnu v datech nelze zaměňovat s vlnou jevů. Zvýšená pozornost tisku i úřadů sama zvyšuje počet hlášení. Robertsonův panel proto za hlavní riziko nepovažoval jevy samotné, ale zahlcení komunikačních a zpravodajských kanálů množstvím nekvalitních hlášení [[CIA-UAP-002#8]]."
     ],
     "kpis": [
-      [
-        "3+",
-        "spisy datované červencem 1952"
-      ],
-      [
-        null,
-        "nalezených vln"
-      ],
-      [
-        null,
-        "incidentů v nejsilnější vlně"
-      ]
+      ["{time.jul1952docs}", "spisů s pozorováním z července 1952"],
+      ["{time.aug1952docs}", "spisů ze srpna 1952"],
+      ["{time.events1947_48}", "datovaných záznamů z let 1947–1948"]
     ],
-    "chart": "Incidenty podle měsíců roku 1952",
-    "rows": [
-      {
-        "label": "Květen",
-        "v": null
-      },
-      {
-        "label": "Červen",
-        "v": null
-      },
-      {
-        "label": "Červenec",
-        "v": null
-      },
-      {
-        "label": "Srpen",
-        "v": null
-      },
-      {
-        "label": "Září",
-        "v": null
-      }
+    "charts": [
+      { "title": "Rok 1952 po měsících: spisy a datované záznamy", "source": "time.months1952", "series": ["docs", "events"] }
     ],
-    "limits": "Bez deduplikace by jedna událost popsaná v pěti spisech vypadala jako vlna.",
-    "src": [
-      [
-        "DOW-UAP-D102-Project-Blue-Book-File-on-Tremonton-Film-Utah-1952",
-        "Spis Projektu Modrá kniha o filmu z Tremontonu, Utah, 1952",
-        "Pozorování 2. 7. 1952"
-      ],
-      [
-        "59_64634_71156127-2852",
-        "Diplomatický spis, 28. 7. 1952",
-        "Dokument z vrcholu léta 1952"
-      ],
-      [
-        "DOW-UAP-D154-Transcript-of-a-Presentation-by-Captain-Edward-J-Ruppelt-1952",
-        "Přepis prezentace kapitána Edwarda J. Ruppelta, 1952",
-        "Dobový pohled vedoucího Modré knihy"
-      ]
+    "cases": [
+      { "ref": "DOW-UAP-D216", "title": "Washington, noc z 19. na 20. 7. 1952", "text": "Pět radarových cílů u Andrews AFB, potvrzení střediska ARTCC, oranžový disk ve 3 000 stopách v deníku dispečera a hlášení posádek." },
+      { "ref": "DOW-UAP-D267", "title": "Tisková konference gen. Samforda, 29. 7. 1952", "text": "Oficiální výklad: žádný vzorec hrozby, pravděpodobně atmosférické jevy; část hlášení nevyřešena pro nedostatek dat." },
+      { "ref": "CIA-UAP-D027", "title": "Briefing CIA/OSI, 14. 8. 1952", "text": "Asi 1 500 hlášení od roku 1947, z toho 250 v červenci 1952; přibližně 20 % nevysvětleno." }
     ],
+    "limits": "Bez deduplikace by jedna událost popsaná v pěti spisech vypadala jako vlna. Washingtonská vlna je v archivu zastoupena spisy várky 09, které zatím nemají český rozbor; popisy v této kapitole vycházejí z oficiálních anglických anotací katalogu.",
     "filter": "?q=1952",
-    "rel": [
-      "cas",
-      "duplicity"
-    ]
+    "rel": ["cas", "duplicity"]
   },
   {
     "id": "misto",
     "ok": "misto",
     "q": "Kde k pozorováním docházelo?",
-    "teaser": "USA, Maďarsko, SSSR, Himálaj, Zimbabwe",
-    "stmts": [
-      [
-        "gov",
-        "Katalog obsahuje spisy o pozorováních mimo USA, např. Baku (1955), Budapešť (1956–1957), Ladak a Nepál (1968) či Harare (2008)."
-      ],
-      [
-        "future",
-        "Extrakce oddělí místo pozorování od místa vzniku dokumentu a ke každé poloze uloží přesnost: bod, město, region, nebo země."
-      ],
-      [
-        "future",
-        "Mapa incidentů pak ukáže skutečná místa událostí místo dnešních orientačních středů zemí."
-      ]
+    "teaser": "USA, Blízký východ, oceány, SSSR, Himálaj",
+    "lead": "Většina spisů s určeným místem se týká USA ({place.usa} spisů). Druhou největší skupinu tvoří Blízký východ a oblast velitelství CENTCOM ({place.blizky_vychod}), třetí moře a oceány ({place.more}). Zastoupeny jsou také Evropa, SSSR, Asie, Latinská Amerika, Afrika a vesmír.",
+    "body": [
+      "V USA jsou nejčastěji uváděnými místy Washington, D.C. (letní vlna 1952) a souhrnné označení „západ Spojených států“ u moderních hlášení, za nimi následuje Virginie. Nové Mexiko s Los Alamos a základnou Sandia má v katalogu méně spisů, zato velmi obsáhlých (viz kapitola o vojenských a jaderných objektech). Pozor: Las Vegas je u spisů programu AAWSAP místem vzniku dokumentu (sídlo dodavatele BAASS), nikoli místem pozorování.",
+      "Z oblasti CENTCOM pochází {place.blizky_vychod} spisů: Irák, Sýrie, Perský a Ománský záliv, Hormuzský průliv. Převažují formuláře MISREP z let 2016–2025 a videa infračervených senzorů. Hlášení bývají stručná: operátor sledoval jeden UAP letící na sever až severovýchod „tak dlouho, jak bylo možné“, bez pozitivní identifikace [[DOW-UAP-D014#8]]. Jindy popisuje objekt „ve tvaru skákacího míčku“, který letěl stálou rychlostí asi 424 uzlů [[DOW-UAP-D074]].",
+      "Námořní prostor zastupují hlášení z výcvikových prostorů nad Atlantikem u Virginie z let 2013–2019. Posádky F/A-18 hlásí podle záznamu SkyWatch úřadu FAA objekty velikosti basketbalového míče, některé s odhadovanou rychlostí kolem Mach 1 [[FAA-UAP-D002]]. Jindy hlásí malý bílý letoun s rozpětím asi pěti stop, který pilot sledoval hodinu, zatímco řízení letového provozu žádný odpovídající radarový záznam nemělo [[DOW-UAP-D268]]. Incident úderné skupiny letadlové lodi Nimitz z listopadu 2004 zmiňuje sebehodnocení dodavatele BAASS [[DOW-UAP-D175#26]].",
+      "Mimo USA zachycují pozorování hlavně zpravodajské a diplomatické dokumenty. Americký civilista viděl 4. října 1955 z vlaku u Baku trojúhelníkový objekt, který vzlétl u letiště [[CIA-UAP-006#1]]. Na téže trati Baku–Tiflis pozorovala skupina senátora Richarda Russella zelenožlutou zářící kouli; CIA ji vyhodnotila jako „pravděpodobně strmě stoupající letadla nebo střely“ [[CIA-UAP-D020#2]]. Dále jde o sedm pozorování v Ladaku, Nepálu, Sikkimu a Bhútánu z února a března 1968, například bílé světlo doprovázené dvěma zvuky výbuchu nad průsmykem Chang La [[CIA-UAP-016#3]], o 40minutové setkání posádky Tajik Air nad Kazachstánem v lednu 1994 [[State-Department-UAP-Cable-002#2]] a o objekt nad letištěm v Harare v červenci 2008 [[CIA-UAP-017#2]].",
+      "Vesmír zastupuje {place.vesmir} spisů NASA: přepisy a debriefingy misí Gemini a Apollo. Pozorování v nich se z velké části týkají úlomků, částic a vlastních raketových stupňů v blízkosti lodi."
     ],
     "kpis": [
-      [
-        null,
-        "zemí s pozorováním"
-      ],
-      [
-        null,
-        "incidentů s polohou na úrovni města"
-      ],
-      [
-        null,
-        "incidentů bez polohy"
-      ]
+      ["{place.locatedDocs}", "spisů s určeným místem"],
+      ["{place.countryCount}", "zemí v katalogu"],
+      ["{place.unlocatedDocs}", "spisů bez místa"]
     ],
-    "chart": "Incidenty podle regionu",
-    "rows": [
-      {
-        "label": "USA",
-        "v": null
-      },
-      {
-        "label": "Evropa",
-        "v": null
-      },
-      {
-        "label": "SSSR a postsovětský prostor",
-        "v": null
-      },
-      {
-        "label": "Asie",
-        "v": null
-      },
-      {
-        "label": "Afrika",
-        "v": null
-      },
-      {
-        "label": "Moře a oceány",
-        "v": null
-      }
+    "charts": [
+      { "title": "Spisy podle oblasti", "source": "place.regions" },
+      { "title": "Nejčastěji uváděná místa v katalogu", "source": "place.top" }
     ],
-    "limits": "Současná mapa pracuje se středy zemí. Údaj jako „Western United States“ nelze bezpečně převést na bod.",
-    "src": [
-      [
-        "CIA-UAP-009-Unknown-Flying-Objects-Observed-Over-Budapest",
-        "Neznámé létající objekty pozorované nad Budapeští (1957)",
-        "Pozorování ve střední Evropě"
-      ],
-      [
-        "CIA-UAP-016-Sightings-of-Unidentified-Flying-Objects-in-Ladakh-Nepal-Sikkim-and-Bhutan",
-        "Pozorování v Ladaku, Nepálu, Sikkimu a Bhútánu (1968)",
-        "Pozorování v Himálaji"
-      ],
-      [
-        "CIA-UAP-017-Placement-on-High-Alert-Due-to-Perceived-Aggressive-Foreign-Posturing",
-        "Uvedení do vysoké pohotovosti… (Harare, 2008)",
-        "Pozorování v Africe"
-      ]
+    "cases": [
+      { "ref": "CIA-UAP-006#1", "title": "Baku, 4. 10. 1955", "text": "Zavalitý rovnostranný trojúhelník se třemi světly na vrcholech, velikosti stíhačky; rychlé spirály a strmé stoupání pod úhlem 45°." },
+      { "ref": "CIA-UAP-016#3", "title": "Ladak, Nepál, Sikkim a Bhútán, 1968", "text": "Tabulková zpráva CIA o sedmi pozorováních; mj. bílé světlo, dva zvuky výbuchu a načervenalé světlo s bílým kouřem nad Chang La." },
+      { "ref": "State-Department-UAP-Cable-002#2", "title": "Kazachstán, 27. 1. 1994", "text": "Posádka Boeingu 747SP ve 41 000 stopách: velmi jasné světlo, 40 minut kroužení, vývrtek a zatáček o 90°." }
     ],
+    "limits": "Mapa v Badatelně pracuje se středy zemí. Údaje jako „Western United States“ nebo „CENTCOM“ nelze bezpečně převést na bod. Místo vzniku dokumentu se často liší od místa pozorování.",
     "filter": "?view=map",
-    "rel": [
-      "jaderne",
-      "cas"
-    ]
+    "rel": ["jaderne", "cas"]
   },
   {
     "id": "jaderne",
     "ok": "misto",
     "q": "Objevují se pozorování u vojenských a jaderných objektů?",
-    "teaser": "Mise „Jaderná stopa“",
-    "stmts": [
-      [
-        "gov",
-        "Spis CIA-UAP-011 se týká zkušebního prostoru zbraní Sary-Šagan v SSSR (prosinec 1973)."
-      ],
-      [
-        "future",
-        "Extrakce u každého incidentu zaznamená typ blízkého objektu: letecká základna, jaderné zařízení, zkušební prostor, plavidlo."
-      ],
-      [
-        "future",
-        "Blízkost vojenského objektu sama nic nedokazuje: v takových místech je také víc pozorovatelů a senzorů."
-      ]
+    "teaser": "Zelené ohnivé koule v Novém Mexiku",
+    "lead": "Ano, a archiv to dokládá podrobněji než většinu jiných témat. Jaderná a strategická zařízení zmiňuje {facilities.jaderne.docs} spisů ({facilities.jaderne.mentions} stránkových záznamů), vojenské a letecké základny {facilities.zakladna.docs} spisů. Jádrem jsou „zelené ohnivé koule“ hlášené v letech 1948–1950 u Los Alamos a základny Sandia.",
+    "body": [
+      "Spis Armed Forces Special Weapons Project, přímého poválečného nástupce projektu Manhattan, obsahuje 116 stran k 209 pozorováním „zelených koulí“, disků a ohnivých koulí u základny Sandia [[DOW-UAP-D017]]. Tabulkový registr eviduje krátká hlášení se způsoby zmizení jako zhasnutí, zmizení za terénem nebo rozpad [[DOW-UAP-D017#23]]. Laboratorní část dokumentuje odběry aerosolu po hlášených průletech a chemické testy na měď, nikl a kobalt [[DOW-UAP-D017#5]]. Jeden z osmnácti odběrů obsahoval velký počet částic s mědí, autor jej však považuje za lokální původ [[DOW-UAP-D017#4]] a dosavadní výsledky souhrnně označuje za negativní nebo neprůkazné [[DOW-UAP-D017#8]].",
+      "Konference v Los Alamos 16. února 1949 shromáždila vědce laboratoře, z nichž mnozí se podíleli na projektu Manhattan. Probírala například případ ze Starvation Peak z 12. prosince 1948: asi dvousekundový záblesk v plném jasu, téměř vodorovnou dráhu a rozpad na zelené úlomky [[DOE-UAP-D004#3]]. Meteoritik Lincoln LaPaz popsal další rysy, které podle něj neodpovídaly běžným meteorům: dlouhou dráhu, téměř konstantní rychlost, výraznou zelenou barvu a chybějící zvuk [[DOE-UAP-D004#5]]. Účastníci zakreslovali hlášení do map a prověřovali i doprovodné zvuky, které nakonec přičetli vrtání ropných vrtů a odstřelům [[DOE-UAP-D004#6]]. V diskusi s Edwardem Tellerem LaPaz srovnával zelené koule s dřívějšími „nehybnými ohnivými koulemi“, jež se ukázaly být samodestrukčními zařízeními japonských balónů [[DOE-UAP-D004#20]]. Jednotný závěr konference nepřijala [[DOE-UAP-D004]].",
+      "Další doklady jsou roztroušené napříč desetiletími. Patří sem novinové výstřižky ve spisu FBI o pozorováních ve státě Washington, například jasného kulatého objektu nad Pascem nedaleko Hanfordu [[FBI-UAP-D013#2]] a zpráva CIA o sovětské zbraňové střelnici Sary-Šagan z roku 1973, která mezi technickými údaji o hlavicích uvádí i neidentifikovaný vzdušný jev [[CIA-UAP-011#1]]. V lednu 1957 zachytila posádka B-52 nad Saúdskou Arábií na střeleckém zaměřovači neidentifikovaný odraz, menší než odraz jiného B-52 v oblasti; kontakt trval 5–7 minut a zmizel poté, co se letoun naklonil doleva [[DOW-UAP-D155#1]]. Nejnovějším případem je memorandum AARO z roku 2026: dva federální zaměstnanci popsali v citlivém objektu národní bezpečnosti „kouřovitý“ objekt asi čtyři stopy nad zemí, bez viditelného pohonu a tepelné stopy [[DOW-UAP-D276]].",
+      "Koncentrace hlášení u vojenských zařízení má dvě vysvětlení, která archiv sám rozlišit neumí. V takových místech je víc vycvičených pozorovatelů, radarů a povinnost hlásit, tedy zkreslení dané způsobem sběru dat. Zároveň šlo o místa, o něž se bezpečnostní složky nejvíce zajímaly. Dokumenty z let 1948–1950 ukazují, že vojenské a vědecké instituce hlášení zkoumaly terénně i laboratorně. Zprostředkovaná tvrzení, například e-mail z roku 2006 o údajné havárii u Minot AFB, mají naproti tomu jen nízkou důkazní hodnotu [[NARA-UAP-D001]]."
     ],
     "kpis": [
-      [
-        null,
-        "incidentů u vojenských objektů"
-      ],
-      [
-        null,
-        "u jaderných zařízení"
-      ],
-      [
-        null,
-        "na moři"
-      ]
+      ["{facilities.jaderne.docs}", "spisů zmiňujících jaderná či strategická zařízení"],
+      ["{facilities.zakladna.docs}", "spisů zmiňujících vojenské základny"],
+      ["{facilities.more.docs}", "spisů z moře či námořních plavidel"]
     ],
-    "chart": "Incidenty podle typu blízkého objektu",
-    "rows": [
-      {
-        "label": "Letecká základna",
-        "v": null
-      },
-      {
-        "label": "Jaderné zařízení",
-        "v": null
-      },
-      {
-        "label": "Zkušební prostor",
-        "v": null
-      },
-      {
-        "label": "Námořní plavidlo",
-        "v": null
-      }
+    "charts": [
+      { "title": "Blízké objekty: spisy a stránkové záznamy", "source": "topics.facilities", "series": ["docs", "mentions"] }
     ],
-    "limits": "Polohy vojenských objektů bývají v odtajněných dokumentech začerněné.",
-    "src": [
-      [
-        "CIA-UAP-011-The-Sary-Shagan-Weapons-Testing-Range",
-        "Zkušební prostor zbraní Sary-Šagan (1973)",
-        "Zájem zpravodajců o zbraňový polygon"
-      ],
-      [
-        "CIA-UAP-017-Placement-on-High-Alert-Due-to-Perceived-Aggressive-Foreign-Posturing",
-        "Uvedení do vysoké pohotovosti… (Harare, 2008)",
-        "Reakce ozbrojených složek"
-      ]
+    "examples": "topics.facilities",
+    "cases": [
+      { "ref": "DOW-UAP-D017#5", "title": "Sandia: laboratorní rozbory aerosolu (1949)", "text": "Odběry aerosolu po průletech zelených koulí, testy na měď, nikl a kobalt; výsledky negativní nebo neprůkazné." },
+      { "ref": "DOE-UAP-D004#3", "title": "Konference v Los Alamos, 16. 2. 1949", "text": "Vědci laboratoře (mj. E. Teller) a meteoritik L. LaPaz rozebírají zelené ohnivé koule a jejich odlišnosti od meteorů." },
+      { "ref": "DOW-UAP-D276", "title": "AARO: „kouřovitý objekt“, 2026", "text": "Výslech dvou federálních svědků; tichý objekt bez pohonu a tepelné stopy; AARO případ označuje za hodný dalšího šetření." }
     ],
-    "filter": "?q=Sary",
-    "rel": [
-      "misto",
-      "svedci"
-    ]
+    "limits": "Polohy vojenských objektů bývají v odtajněných dokumentech začerněné. Slovo „jaderný“ se v archivu objevuje i v technických studiích (např. jaderný pohon); do počtu jsou zahrnuta jen spojení se zařízeními, zbraněmi a testy.",
+    "filter": "?q=Sandia",
+    "rel": ["misto", "svedci"]
   },
   {
     "id": "tvary",
     "ok": "jevy",
     "q": "Jaké tvary a jevy byly pozorovány?",
-    "teaser": "Od „létajících disků“ roku 1949",
-    "stmts": [
-      [
-        "gov",
-        "Už spis 342_HS1-416511228 z let 1949–1950 nese název „Létající disky 1949“."
-      ],
-      [
-        "future",
-        "Extrakce převede popisy svědků do jednotné klasifikace tvarů a zachová původní formulaci jako citaci."
-      ],
-      [
-        "future",
-        "Vývoj tvarů v čase (mise „Tvarová evoluce“) ukáže, jak se měnil slovník svědků: od disků ke světlům a „tic-tacům“."
-      ]
+    "teaser": "Světla, disky, koule a ohnivé koule",
+    "lead": "Nejčastějším popisem v archivu není disk, ale světlo nebo světelný bod ({shapes.svetlo.docs} spisů, {shapes.svetlo.mentions} stránkových záznamů). Disk či „létající talíř“ uvádí {shapes.disk.docs} spisů a {shapes.disk.mentions} záznamů. Koule a sféry zmiňuje {shapes.koule.docs} spisů.",
+    "body": [
+      "Rané americké spisy jsou slovníkem „disku“ silně poznamenané. Už první hlášení z léta 1947 popisují stříbrné diskovité či kulové objekty [[38_143685_box7_Incident_Summaries_1-100#2]] a letectvo ještě v roce 1952 vedlo hlášení ve spisu „Flying Discs“ [[DOW-UAP-D214]]. Původní výpovědi jsou přitom opatrnější než pozdější označení: Kenneth Arnold podle spisu FBI popsal devět bezocasých, plochých a lesklých objektů [[65_HS1-834228961_62-HQ-83894_Section_007#76]], „talíři“ je začal nazývat až tisk.",
+      "Samostatnou skupinu tvoří ohnivé koule a bolidy ({shapes.ohniva.docs} spisů), soustředěné v Novém Mexiku v letech 1948–1950. Lincoln LaPaz je na konferenci v Los Alamos odlišoval od běžných namodrale bílých ohnivých koulí a padajících hvězd [[DOE-UAP-D004#8]], mimo jiné podle výrazné zelené barvy, téměř konstantní rychlosti a chybějícího zvuku [[DOE-UAP-D004#5]]. Válce a „doutníky“ ({shapes.valec.docs} spisů) a trojúhelníky ({shapes.trojuhelnik.docs} spisů) jsou méně časté. Jedním z nejpodrobnějších popisů trojúhelníku je objekt, který americký civilista viděl v říjnu 1955 u Baku [[CIA-UAP-006#1]].",
+      "Moderní hlášení popisují tvar jinak. Z {video.total} videí jich {video.spherical} nese už v názvu „sférický UAP“. Posádky námořnictva hlásí objekty „velikosti basketbalového míče“ [[FAA-UAP-D002]] a operátor v Sýrii „skákací míček“ [[DOW-UAP-D074]]. Infračervený senzor přitom tvar zachytí jen jako oblast kontrastu. AARO u svých popisů videí výslovně uvádí, že nejde o analytický závěr [[DOW-UAP-PR067]].",
+      "Klasifikace je slovníková: počítá výskyt tvarových výrazů v českém rozboru. Jeden spis tak může zmiňovat několik tvarů a „světla“ zahrnují i polohová světla letadel nebo světla ve formaci. U každé kategorie jsou níže doslovné příklady, podle kterých lze posoudit, co do ní spadá."
     ],
     "kpis": [
-      [
-        null,
-        "incidentů s popsaným tvarem"
-      ],
-      [
-        null,
-        "tvarových kategorií"
-      ],
-      [
-        null,
-        "bez popisu tvaru"
-      ]
+      ["{shapes.svetlo.docs}", "spisů popisuje světlo / světelný bod"],
+      ["{shapes.disk.docs}", "spisů popisuje disk / talíř"],
+      ["{shapes.koule.docs}", "spisů popisuje kouli / sféru"]
     ],
-    "chart": "Incidenty podle tvaru",
-    "rows": [
-      {
-        "label": "Disk",
-        "v": null
-      },
-      {
-        "label": "Světlo / koule",
-        "v": null
-      },
-      {
-        "label": "Válec / doutník (tic-tac)",
-        "v": null
-      },
-      {
-        "label": "Trojúhelník",
-        "v": null
-      },
-      {
-        "label": "Jiný / nejasný",
-        "v": null
-      }
+    "charts": [
+      { "title": "Popisované tvary: spisy a stránkové záznamy", "source": "topics.shapes", "series": ["docs", "mentions"] }
     ],
-    "limits": "Svědci popisují tvar různě. Klasifikace je strojová a u každého incidentu je vidět původní věta.",
-    "src": [
-      [
-        "342_HS1-416511228_3191-Flying-Discs-1949",
-        "Létající disky 1949",
-        "Rané označení „disk“"
-      ],
-      [
-        "CIA-UAP-005-German-Scientists-Article-on-Flying-Discs",
-        "Článek německého vědce o „létajících discích“ (1950)",
-        "Dobová technická interpretace"
-      ]
+    "examples": "topics.shapes",
+    "cases": [
+      { "ref": "38_143685_box7_Incident_Summaries_1-100#2", "title": "Muroc AAF, červenec 1947", "text": "Formulářová hlášení o stříbrných diskovitých, kulových a oválných objektech s odhady výšky a rychlosti." },
+      { "ref": "CIA-UAP-006#1", "title": "Baku, 1955: trojúhelník", "text": "Zavalitý rovnostranný trojúhelník se třemi světly na vrcholech." }
     ],
-    "filter": "?q=disky",
-    "rel": [
-      "chovani",
-      "cas"
-    ]
+    "limits": "Svědci popisují tvar různě a stejný objekt může být v různých stránkách nazván jinak. Klasifikace je strojová; u každého příkladu je vidět původní věta a číslo strany.",
+    "filter": "?q=disk",
+    "rel": ["chovani", "cas"]
   },
   {
     "id": "chovani",
     "ok": "jevy",
     "q": "Vykazovaly objekty neobvyklé chování?",
-    "teaser": "Pět pozorovatelných znaků",
-    "stmts": [
-      [
-        "future",
-        "Extrakce označí, zda popis odpovídá některému z pěti znaků: náhlé zrychlení, vysoká rychlost bez stop, vznášení bez viditelného pohonu, nízká pozorovatelnost, pohyb mezi prostředími."
-      ],
-      [
-        "future",
-        "Karta odděluje, co svědek popsal, od toho, co potvrdil přístroj."
-      ]
+    "teaser": "Vznášení, formace, rychlost, ticho",
+    "lead": "Svědci nejčastěji popisují vznášení nebo nehybnost ({behavior.vznaseni.docs} spisů), let ve formaci ({behavior.formace.docs}) a vysokou rychlost ({behavior.rychlost.docs}). Přístrojová měření, která by mimořádné výkony potvrdila, jsou v archivu vzácná a sami autoři dokumentů je hodnotí zdrženlivě.",
+    "body": [
+      "Nejpodrobnějším moderním přístrojovým záznamem je radarová událost z roku 2023. Civilní přehledový radar zaznamenal na západě USA osm detekcí během 84 sekund ve výšce 55 000–70 000 stop. Pokud by šlo o jednu souvislou stopu, odpovídala by minimální průměrné rychlosti 1 650 mph a změně kurzu o 39°. AARO ale výslovně uvádí, že data nestačí k prokázání, že všechny detekce patří témuž objektu, a případ ponechává nevyřešený pro nedostatek dat [[DOW-UAP-D165]].",
+      "Z výpovědí svědků vynikají dlouhá a detailní pozorování. Posádka Tajik Air hlásila v lednu 1994 nad Kazachstánem velmi jasné světlo, které asi 40 minut kroužilo, dělalo vývrtky a zatáčky o 90°. Tvar však kvůli tmě nerozeznala [[State-Department-UAP-Cable-002#2]]. Svědek u Baku v roce 1955 popsal rychlé spirály a následné strmé stoupání pod úhlem 45° [[CIA-UAP-006#1]]. Skupina senátora Russella na téže trati se shodla alespoň na dojmu rotace při stoupání [[CIA-UAP-D020#2]].",
+      "Elektromagnetické účinky (výpadky motoru, rádia či přístrojů) zmiňuje {behavior.em.docs} spisů. Referenční studie programu AAWSAP o účincích polí na lidskou tkáň přebírá mimo jiné tvrzení o třech osobách, u nichž se po blízkém setkání objevily zdravotní příznaky [[DOW-UAP-D128#5]]. Studie DIRD jsou však podle oficiální anotace referenčními syntézami, nikoli původním výzkumem. Vztah k vodní hladině, tedy „pohyb mezi prostředími“, se v rozborech objevuje jen ve {behavior.voda.docs} spisech. Nejvýraznějším příkladem je infračervené video „Multiple Spherical UAP USO near Sub … in and out of water“, jehož popis od AARO však zachycuje jen pohyb oblastí kontrastu v zorném poli senzoru [[DOW-UAP-PR067]].",
+      "U všech moderních hlášení vládní anotace upozorňují, že popisné a odhadní formulace (rychlost, velikost, vzdálenost) vyjadřují subjektivní dojem oznamovatele a nelze je považovat za průkazné vlastnosti objektu [[DOW-UAP-D215]]. Kapitola proto odděluje, co svědek popsal, od toho, co zaznamenal přístroj."
     ],
     "kpis": [
-      [
-        null,
-        "s náhlým zrychlením"
-      ],
-      [
-        null,
-        "s pohybem vzduch–voda"
-      ],
-      [
-        null,
-        "potvrzeno přístrojem"
-      ]
+      ["{behavior.vznaseni.docs}", "spisů popisuje vznášení / nehybnost"],
+      ["{behavior.rychlost.docs}", "spisů popisuje vysokou rychlost"],
+      ["{behavior.zrychleni.docs}", "spisů popisuje náhlé zrychlení či obraty"]
     ],
-    "chart": "Incidenty podle pozorovaného znaku",
-    "rows": [
-      {
-        "label": "Náhlé zrychlení",
-        "v": null
-      },
-      {
-        "label": "Vysoká rychlost bez stop",
-        "v": null
-      },
-      {
-        "label": "Vznášení bez pohonu",
-        "v": null
-      },
-      {
-        "label": "Nízká pozorovatelnost",
-        "v": null
-      },
-      {
-        "label": "Pohyb mezi prostředími",
-        "v": null
-      }
+    "charts": [
+      { "title": "Popsané chování: spisy a stránkové záznamy", "source": "topics.behavior", "series": ["docs", "mentions"] }
     ],
-    "limits": "Odhad rychlosti a vzdálenosti pouhým okem je nespolehlivý; bez přístrojového záznamu jde jen o výpověď.",
-    "src": [
-      [
-        "CIA-UAP-006-Sighting-Of-Unconventional-Aircraft",
-        "Pozorování nekonvenčního letadla (1955)",
-        "Popis neobvyklého letu"
-      ],
-      [
-        "DOW-UAP-D165-Unresolved-Radar-Detection-North-America-2023",
-        "Unresolved Radar Detection, North America, 2023",
-        "Přístrojová detekce"
-      ]
+    "examples": "topics.behavior",
+    "cases": [
+      { "ref": "DOW-UAP-D165", "title": "Nevyřešená radarová detekce, západ USA, 2023", "text": "8 detekcí za 84 s ve výšce 55–70 tis. stop; hypotetická rychlost 1 650 mph; nevyřešeno pro nedostatek dat." },
+      { "ref": "State-Department-UAP-Cable-002#2", "title": "Tajik Air nad Kazachstánem, 1994", "text": "40 minut manévrů jasného světla ve větší výšce než letoun ve 41 000 stopách." }
     ],
-    "filter": "?q=nekonvencni",
-    "rel": [
-      "svedci",
-      "tvary"
-    ]
+    "limits": "Odhad rychlosti a vzdálenosti pouhým okem je nespolehlivý. Bez přístrojového záznamu jde jen o výpověď a ani radarová data bez souvislé stopy nedokazují výkon objektu.",
+    "filter": "?q=radar",
+    "rel": ["svedci", "tvary"]
   },
   {
     "id": "svedci",
     "ok": "svedci",
     "q": "Kdo pozorování nahlásil a čím bylo zaznamenáno?",
-    "teaser": "Piloti, radar, film, video",
-    "stmts": [
-      [
-        "gov",
-        "Archiv obsahuje přístrojové záznamy, například nevyřešenou radarovou detekci DOW-UAP-D165 a film z Tremontonu DOW-UAP-PR159."
-      ],
-      [
-        "future",
-        "Extrakce zaznamená typ svědka (pilot, vojenský personál, policie, civilista), počet svědků a senzory (radar, IR, video, foto)."
-      ],
-      [
-        "future",
-        "Incidenty s více svědky a přístrojovým potvrzením dostanou vyšší skóre doloženosti."
-      ]
+    "teaser": "Piloti, vědci, radar, film, IR video",
+    "lead": "Nejčastějšími oznamovateli jsou piloti a posádky ({witnesses.pilot.docs} spisů), následují vědci ({witnesses.vedec.docs}), civilisté ({witnesses.civil.docs}) a vojenský personál ({witnesses.vojak.docs}). Z přístrojových záznamů zmiňují rozbory nejčastěji fotografii ({sensors.foto.docs} spisů) a film či video ({sensors.film.docs}); radar uvádí {sensors.radar.docs} spisů.",
+    "body": [
+      "Mezi oznamovateli jsou i svědci s odbornou kvalifikací. Kromě fotografa námořnictva Delberta Newhouse u Tremontonu [[DOW-UAP-D102#5]] jde o Clarence L. Johnsona, hlavního konstruktéra společnosti Lockheed. Ten 16. prosince 1953 pozoroval ze svého ranče tmavý eliptický objekt a podobný objekt současně hlásila posádka zkušebního letu u Point Mugu [[DOW-UAP-D206]]. V roce 1955 vypovídal před CIA senátor Richard Russell [[CIA-UAP-D020#2]] a podle kapitána Ruppelta opakovaně pozorovalo skupiny světel pět profesorů v Lubbocku [[DOW-UAP-D154#6]].",
+      "Ruppelt v březnu 1952 upozorňoval, že některé místní koncentrace hlášení mohou souviset se zvýšenou ochotou hlásit nebo se zkušebním létáním kolem Wright Fieldu [[DOW-UAP-D154#3]]. Zvláštní zpráva č. 14 pak zavedla standardizovaný postup hodnocení každého hlášení a jeho zpracování na děrných štítcích IBM [[CIA-UAP-015#20]].",
+      "Přístrojová stránka archivu se v čase výrazně mění. V letech 1947–1957 jde hlavně o fotografie a filmy předané letectvu a o radarové návraty (Washington 1952, B-52 nad Saúdskou Arábií 1957) [[DOW-UAP-D216]] [[DOW-UAP-D155#1]]. Z {video.total} moderních videí pochází {video.infrared} z infračervených či elektrooptických senzorů vojenských platforem a {video.aaro} z nich má popis od AARO. Výjimkou je video z mobilního telefonu místního policisty z Colorada z října 2023, který jev popsal jako „tichý“ s blikajícími červenými, modrými a zelenými světly [[LLE-UAP-PR001]].",
+      "Část moderních videí pochází ze sbírky materiálů, které AARO dohledalo na utajované síti po žádosti osmi členů Sněmovny reprezentantů z 6. března 2026. Řada z nich nemá doložený řetězec úschovy [[DOW-UAP-PR071]]. Jména a funkce svědků bývají v odtajněných spisech začerněná, takže typ svědka lze často určit jen z kontextu."
     ],
     "kpis": [
-      [
-        "137",
-        "videozáznamů v archivu"
-      ],
-      [
-        "30",
-        "obrazových materiálů"
-      ],
-      [
-        null,
-        "incidentů s radarem"
-      ]
+      ["{witnesses.pilot.docs}", "spisů s piloty či posádkou jako svědky"],
+      ["{sensors.radar.docs}", "spisů zmiňuje radar"],
+      ["{video.infrared}", "videí z IR či EO senzorů"]
     ],
-    "chart": "Incidenty podle typu svědka",
-    "rows": [
-      {
-        "label": "Pilot / posádka",
-        "v": null
-      },
-      {
-        "label": "Vojenský personál",
-        "v": null
-      },
-      {
-        "label": "Policie",
-        "v": null
-      },
-      {
-        "label": "Civilista",
-        "v": null
-      },
-      {
-        "label": "Přístroj bez svědka",
-        "v": null
-      }
+    "charts": [
+      { "title": "Typ svědka: spisy a stránkové záznamy", "source": "topics.witnesses", "series": ["docs", "mentions"] },
+      { "title": "Přístroj či záznam: spisy a stránkové záznamy", "source": "topics.sensors", "series": ["docs", "mentions"] }
     ],
-    "limits": "Jméno a zařazení svědka bývají v odtajněných spisech začerněné.",
-    "src": [
-      [
-        "DOW-UAP-D165-Unresolved-Radar-Detection-North-America-2023",
-        "Unresolved Radar Detection, North America, 2023",
-        "Radarová detekce"
-      ],
-      [
-        "DOW-UAP-PR159-Historical-Film-of-Reported-UFOs-Utah-1952",
-        "Historický film hlášených UFO, Utah, 1952",
-        "Filmový záznam"
-      ],
-      [
-        "LLE-UAP-PR001-Unresolved-UAP-Report-Colorado-2023",
-        "Nevyřešené hlášení UAP, Colorado, 2023",
-        "Videozáznam"
-      ]
+    "examples": "topics.witnesses",
+    "cases": [
+      { "ref": "DOW-UAP-D206", "title": "Clarence L. Johnson (Lockheed), 16. 12. 1953", "text": "Hlavní konstruktér Lockheedu a posádka zkušebního letu hlásí ve stejnou dobu tmavý protáhlý objekt." },
+      { "ref": "LLE-UAP-PR001", "title": "Policista, Colorado, říjen 2023", "text": "1 minuta 19 sekund videa z mobilního telefonu; „tichý“ jev s blikajícími barevnými světly." }
     ],
+    "limits": "Jméno a zařazení svědka bývají začerněné. Slovo „posádka“ zahrnuje i astronauty, jejichž pozorování se většinou týkají úlomků u lodi. Zmínka o fotografii znamená, že rozbor fotografii popisuje, ne nutně, že zachycuje neznámý objekt.",
     "filter": "?type=VID",
-    "rel": [
-      "chovani",
-      "vysvetleni"
-    ]
+    "rel": ["chovani", "vysvetleni"]
   },
   {
     "id": "vysvetleni",
     "ok": "vysv",
     "q": "Kolik případů bylo vysvětleno?",
-    "teaser": "Ověřený stav AARO zatím chybí",
-    "stmts": [
-      [
-        "gov",
-        "V exportu chybí jednotná klasifikace závěrů AARO pro všechny spisy."
-      ],
-      [
-        "future",
-        "Pro výpočet by se u každého incidentu musel ověřit závěr a jeho vydavatel."
-      ]
+    "teaser": "Dobové souhrny: asi pětina nevysvětlena",
+    "lead": "Archiv neobsahuje jednotnou tabulku závěrů, ale dobové souhrny se shodují překvapivě dobře: zhruba pětina prověřených hlášení zůstávala bez vysvětlení. Kapitán Ruppelt v březnu 1952 uvádí asi 20 % z přibližně 800 případů, CIA v srpnu a říjnu 1952 asi 20 % z 1 500 hlášení.",
+    "body": [
+      "Nejstarší hodnocení pochází z Velitelství leteckého materiálu z let 1947–1948. Asi 180 studovaných incidentů rozdělilo do čtyř tvarových skupin; část vysvětlilo balóny nebo astrofyzikálními jevy a zvažovalo i psychologické faktory a mystifikace [[DOW-UAP-D100#7]]. Zároveň připustilo, že přesnou povahu některých objektů nelze bez fyzických důkazů stanovit, a doporučilo neposkytovat tisku podrobnosti [[DOW-UAP-D100#9]]. Ruppelt v březnu 1952 po přehodnocení asi 800 případů uvedl, že podvrhy a omyly tvoří jen malé procento a asi 20 % kvalitních hlášení zůstává bez závěru [[DOW-UAP-D154#2]]. Memorandum CIA z 1. srpna 1952 počítá s méně než 100 věrohodnými nevysvětlenými hlášeními z 1 000–2 000 [[CIA-UAP-D026]]. Memorandum z 13. října 1952 uvádí asi 1 500 hlášení, z nichž letectvo vysvětlilo všechna kromě přibližně 20 % [[CIA-UAP-D028]].",
+      "Zvláštní zpráva č. 14 Modré knihy zpracovala hlášení z let 1947–1952 statisticky. Největší skupinu identifikovaných tvořily astronomické jevy (479 hlášení, 21,8 %) [[CIA-UAP-015#29]]. Zpráva uzavírá, že pravděpodobnost, že by některé „neznámé“ případy představovaly neznámý technologický vývoj, je velmi malá [[CIA-UAP-015#8]]. Pro srovnání (údaj mimo archiv): Modrá kniha do roku 1969 evidovala celkem 12 618 hlášení, z nichž 701 zůstalo neidentifikováno.",
+      "Robertsonův panel CIA v lednu 1953 dospěl k závěru, že hlášení nepředstavují přímou fyzickou hrozbu [[CIA-UAP-002#8]]. U nevysvětlených případů podle něj chybí jakýkoli hmotný důkaz („hardware“) a panel nenašel nic, co by je spojovalo s mimozemskými návštěvníky. Zápis přitom zachycuje i odlišný názor Deweyho Fourneta, jemuž po vyloučení známých příčin v některých případech zbývalo vysvětlení „mimozemské“ [[CIA-UAP-002#20]]. Za nepřímou hrozbu panel považoval zahlcení komunikačních kanálů nekvalitními hlášeními [[CIA-UAP-002#19]]. Doporučil oslabit „auru tajemství“ kolem tématu a školit personál v rozpoznávání běžných jevů [[CIA-UAP-002#9]].",
+      "V rozborech jednotlivých spisů najdeme závěrečná vysvětlení u {explanations.anyDocs} spisů. Nejčastější jsou astronomické jevy ({explanations.astro.docs} spisů), letadla ({explanations.letadlo.docs}) a balóny ({explanations.balon.docs}). Příklady: případ kapitána Mantella z ledna 1948 byl uzavřen jako pronásledování balónu „Sky Hook“ [[DOW-UAP-D102#65]]. Fotografie z Projektu Sign byla určena jako podvrh motivovaný publicitou a penězi [[DOW-UAP-D097#29]]. Velvyslanectví v Riu v roce 1963 ověřovalo, že novinová zpráva o „kovovém pilotovaném balonu“ v Brazílii je neautentická [[DOS-UAP-D001]]. A posádka EA-18G v roce 2019 identifikovala objekt jako nenahlášený meteorologický balón [[DOW-UAP-D274]].",
+      "Moderní hlášení AARO jsou v archivu převážně otevřená: {video.unresolved} videí nese v názvu „Unresolved UAP Report“, radarová detekce z roku 2023 zůstává nevyřešena pro nedostatek dat [[DOW-UAP-D165]] a případ „kouřovitého objektu“ z roku 2026 AARO označuje za hodný dalšího šetření [[DOW-UAP-D276]]. Označení „nevyřešený“ přitom znamená nedostatek dat k určení, nikoli potvrzenou anomálii."
     ],
     "kpis": [
-      [
-        "12 618",
-        "hlášení Modré knihy (kontext)"
-      ],
-      [
-        "701",
-        "z nich neidentifikováno (kontext)"
-      ],
-      [
-        null,
-        "incidentů s oficiálním závěrem"
-      ]
+      ["≈ 20 %", "nevysvětlených v souhrnech z roku 1952"],
+      ["{explanations.anyDocs}", "spisů s uvedeným vysvětlením"],
+      ["{video.unresolved}", "videí AARO označených jako nevyřešená"]
     ],
-    "chart": "Oficiální závěry incidentů v archivu",
-    "rows": [
-      {
-        "label": "Letadlo",
-        "v": null
-      },
-      {
-        "label": "Balon",
-        "v": null
-      },
-      {
-        "label": "Astronomický jev",
-        "v": null
-      },
-      {
-        "label": "Nedostatek dat",
-        "v": null
-      },
-      {
-        "label": "Nevysvětleno",
-        "v": null
-      }
+    "charts": [
+      { "title": "Vysvětlení uvedená v závěrech: spisy a stránkové záznamy", "source": "topics.explanations", "series": ["docs", "mentions"] }
     ],
-    "limits": "Závěry různých období nejsou přímo srovnatelné: Modrá kniha a AARO používaly odlišná kritéria.",
-    "src": [
-      [
-        "CIA-UAP-015-Project-Blue-Book-Special-Report-No-14-Analysis-of-Reports-of-Unidentified-Aerial-Objects",
-        "Project Blue Book, zvláštní zpráva č. 14",
-        "Statistické vyhodnocení hlášení"
-      ],
-      [
-        "CIA-UAP-002-Scientific-Advisory-Panel-on-Unidentified-Flying-Objects-Report-1952-1953",
-        "Vědecký poradní panel pro neidentifikované létající objekty, 1952–1953",
-        "Závěry vědeckého panelu"
-      ]
+    "examples": "topics.explanations",
+    "cases": [
+      { "ref": "DOW-UAP-D100#7", "title": "AMC 1947–1948: třídění asi 180 incidentů", "text": "Čtyři tvarové skupiny; balóny, astrofyzikální jevy, psychologické faktory a mystifikace; u části případů povaha bez fyzických důkazů neurčitelná." },
+      { "ref": "CIA-UAP-002#8", "title": "Robertsonův panel CIA, 1953", "text": "Žádná přímá hrozba ani hmotné důkazy; riziko zahlcení kanálů; doporučení demystifikace." },
+      { "ref": "CIA-UAP-015#29", "title": "Zvláštní zpráva č. 14", "text": "Statistické členění hlášení na astronomické jevy, letadla, balóny, nedostatek informací, jiné a neznámé." }
     ],
+    "limits": "Závěry různých období nejsou přímo srovnatelné: Modrá kniha a AARO používaly odlišná kritéria. Vysvětlení v jednom spisu může být pracovní hypotézou, kterou jiný dokument zpochybňuje (viz Tremonton).",
     "filter": "?q=AARO",
-    "rel": [
-      "inst",
-      "svedci"
-    ]
+    "rel": ["inst", "svedci"]
   },
   {
     "id": "inst",
     "ok": "inst",
     "q": "Kdo UAP vyšetřoval a kdy?",
     "teaser": "Od Projektu Sign po AARO",
-    "stmts": [
-      [
-        "gov",
-        "Archiv obsahuje dokumenty programu AAWSAP: prohlášení cílů (červenec 2008) a původní zakázku (září 2008)."
-      ]
+    "lead": "Archiv pokrývá sedm desetiletí vládního zájmu: od Projektu Sign (1948) přes Modrou knihu, Robertsonův panel CIA a program AAWSAP (2008–2012) až po úřad AARO. Spisy pocházejí od {totals.agencies} institucí; nejvíce jich dodalo ministerstvo války ({agency.department_of_war}), FBI ({agency.fbi}) a NASA ({agency.nasa}).",
+    "body": [
+      "V letech 1947–1949 vedlo šetření Velitelství leteckého materiálu letectva v rámci Projektu Sign. Interní memoranda hodnotí část hlášení jako slučitelnou se skutečnými objekty, jejichž výkony by, kdyby se potvrdily, přesahovaly možnosti amerických letadel. Spis dokládá i žádost o zvláštní studii pro RAND Corporation [[DOW-UAP-D100#33]], předání výkresu „Loedding Flying Disc“ spolu se zprávou o německých létajících křídlech [[DOW-UAP-D100#76]] a dotazy na výslech bratří Hortenů [[DOW-UAP-D100#94]]. Úvodní zpráva projektu shrnuje sto hlášení z let 1947–1948 [[DOW-UAP-D097#1]].",
+      "V roce 1952 reorganizoval kapitán Edward J. Ruppelt šetření do podoby Modré knihy. Navrhl fotoaparáty s difrakční mřížkou a synchronizaci radarové obrazovky s kamerou [[DOW-UAP-D154]]. Generál Samford tytéž metody prezentoval na tiskové konferenci v červenci 1952 [[DOW-UAP-PR172]].",
+      "CIA se tématu věnovala hlavně v letech 1952–1953. Memorandum S. Q. Rebera z 13. října 1952 formuluje zpravodajské otázky: co o jevech ví Sovětský svaz, zda je může zneužít a jak ovlivňují varovný systém USA. Doporučuje, aby ředitel CIA vymezil odpovědnosti s ministrem obrany Lovettem [[CIA-UAP-D028]]. Z téže doby pochází návrh na posouzení psychologických a válečných souvislostí [[CIA-UAP-D025]] a žádost o svolání vědeckého panelu [[CIA-UAP-D024]], z něhož vznikl Robertsonův panel [[CIA-UAP-002]].",
+      "FBI ({agency.fbi} spisů) shromažďovala hlášení, dopisy svědků a novinové výstřižky a předávala je letectvu, OSI a Komisi pro atomovou energii. [[FBI-UAP-D013]] NASA ({agency.nasa} spisů) přispěla přepisy a debriefingy misí Gemini a Apollo.",
+      "Program AAWSAP zadala Obranná zpravodajská agentura (DIA) v červenci 2008. Prohlášení cílů vymezuje 12 technických oblastí ke studiu a časový horizont „až do roku 2050“, s důrazem na průlomové technologie místo extrapolace současných [[DOW-UAP-D110#1]]. Archiv obsahuje 38 referenčních studií DIRD i korespondenci se senátorem Harrym Reidem [[DOW-UAP-D183]]. Úřad AARO pak od roku 2022 přijímá hlášení ozbrojených složek a v archivu ho zmiňuje {programs.aaro.docs} spisů, většinou videí a hlášení misí."
     ],
     "kpis": [
-      [
-        null,
-        "zdrojových institucí"
-      ],
-      [
-        null,
-        "zveřejněných várek"
-      ],
-      [
-        null,
-        "spisů AAWSAP / DIRD"
-      ]
+      ["{totals.agencies}", "zdrojových institucí"],
+      ["{programs.aawsap.docs}", "spisů programu AAWSAP / BAASS"],
+      ["{programs.aaro.docs}", "spisů zmiňuje úřad AARO"]
     ],
-    "chart": "Vládní programy zkoumající UAP",
-    "timeline": false,
-    "rows": [],
-    "limits": "Některé programy (např. AATIP) nemají jednoznačně doložené datum zahájení a ukončení, proto v ose chybí.",
-    "src": [
-      [
-        "DOW-UAP-D110-AAWSAP-Statement-of-Objectives-July-2008",
-        "AAWSAP Prohlášení cílů, červenec 2008",
-        "Cíle programu"
-      ],
-      [
-        "DOW-UAP-D111-AAWSAP-Solicitation-and-Original-Order-September-2008",
-        "AAWSAP Výzva a původní zakázka, září 2008",
-        "Zadání zakázky"
-      ],
-      [
-        "DOW-UAP-D154-Transcript-of-a-Presentation-by-Captain-Edward-J-Ruppelt-1952",
-        "Přepis prezentace kapitána Edwarda J. Ruppelta, 1952",
-        "Modrá kniha zevnitř"
-      ]
+    "charts": [
+      { "title": "Spisy podle zdrojové instituce", "source": "agencies" },
+      { "title": "Vyšetřovací programy zmíněné ve spisech", "source": "topics.programs", "series": ["docs"] }
     ],
+    "cases": [
+      { "ref": "DOW-UAP-D100#76", "title": "AMC a Projekt Sign, 1947–1948", "text": "RAND, „Loedding Flying Disc“, německá létající křídla a výslechy bratří Hortenů." },
+      { "ref": "CIA-UAP-D028", "title": "Memorandum S. Q. Rebera, 13. 10. 1952", "text": "UAP jako otázka národní bezpečnosti: sovětské znalosti, zneužitelnost, vliv na varovný systém." },
+      { "ref": "DOW-UAP-D110#1", "title": "AAWSAP, prohlášení cílů, 18. 7. 2008", "text": "12 technických oblastí s horizontem do roku 2050 pod správou DIA." }
+    ],
+    "limits": "Některé programy (např. AATIP) nemají v archivu jednoznačně doložené datum zahájení a ukončení. Počty spisů u programů vycházejí ze zmínek v textu, nikoli z formálního zařazení spisu.",
     "filter": "?q=AAWSAP",
-    "rel": [
-      "vysvetleni",
-      "novinky"
-    ]
+    "rel": ["vysvetleni", "novinky"]
   },
   {
     "id": "novinky",
     "ok": "nov",
     "q": "Co přinesla nejnovější várka?",
-    "teaser": "Release 09: +124 spisů",
-    "stmts": [
-      [
-        "gov",
-        "Níže je počet spisů v jednotlivých vládních várkách. Nejnovější várku si můžete otevřít v Badatelně."
-      ]
+    "teaser": "Várka {release.latest.release}: +{release.latest.count} spisů",
+    "lead": "Várka {release.latest.release} ze dne {release.latest.date} přidala {release.latest.count} spisů a s předchozí várkou 08 ({release.08.count} spisů) tvoří nejobsáhlejší přírůstek od začátku zveřejňování. Těžištěm várky 09 je letní vlna 1952 nad Washingtonem; várka 08 přinesla memoranda CIA z roku 1952 a správní dokumenty programu AAWSAP.",
+    "body": [
+      "Várka 09 obsahuje zprávy AIIR, hlášení FLYOBRPT a případové spisy Modré knihy z července a srpna 1952 [[DOW-UAP-D216]] [[DOW-UAP-D250]], přepis a tři zvukové části tiskové konference generála Samforda [[DOW-UAP-D267]] a dvě složky Modré knihy za červenec 1952 [[DOW-UAP-D265]]. Dále přináší hlášení námořního letectva o nebezpečných setkáních ve výcvikových prostorech nad Atlantikem z let 2013–2019 [[DOW-UAP-D268]] [[DOW-UAP-D274]] a memorandum AARO o „kouřovitém objektu“ z roku 2026 [[DOW-UAP-D276]].",
+      "Várka 08 doplnila memoranda CIA z roku 1952 o souhrnném hodnocení, briefingu OSI a otázkách národní bezpečnosti [[CIA-UAP-D026]] [[CIA-UAP-D027]] [[CIA-UAP-D028]]. Přibyla také korespondence programu AAWSAP se senátorem Reidem [[DOW-UAP-D183]], zprávy AIIR z let 1956–1957 z USA, Japonska, Íránu a Peru, kalifornské nevyřešené případy včetně pozorování Clarence L. Johnsona [[DOW-UAP-D206]] a radarová detekce z roku 2023 [[DOW-UAP-D165]].",
+      "Obě várky ({totals.untranslatedRecords} spisů) zatím nemají český strojový rozbor. V Badatelně jsou dostupné s anglickým popisem a odkazem na originál. Do časových, místních a mediálních statistik vstupují z katalogových metadat, do tematických počtů (tvary, svědci, chování) zatím ne. Po dokončení překladu se zpráva přepočítá automaticky."
     ],
     "kpis": [
-      [
-        "+124",
-        "spisů od 15. 12. 2026"
-      ],
-      [
-        "9",
-        "várek celkem"
-      ],
-      [
-        null,
-        "nových incidentů"
-      ]
+      ["{release.latest.count}", "spisů v nejnovější várce"],
+      ["{totals.releases}", "várek celkem"],
+      ["{totals.untranslatedRecords}", "spisů čeká na český rozbor"]
     ],
-    "chart": "Spisy v katalogu podle várek",
-    "rows": [
-      {
-        "label": "Várky 01–07",
-        "v": 475
-      },
-      {
-        "label": "Várky 08–09",
-        "v": 124
-      }
+    "charts": [
+      { "title": "Spisy v katalogu podle várek", "source": "releases" }
     ],
-    "limits": "Nové spisy mohou opakovat starší události. Deduplikace proto proběhne i zpětně.",
-    "src": [],
+    "cases": [
+      { "ref": "DOW-UAP-D265", "title": "Modrá kniha, červenec 1952, složka 1", "text": "Vojenská depešová komunikace, memoranda, dotazníky svědků a údaje o letech z vrcholu washingtonské vlny." },
+      { "ref": "DOW-UAP-D268", "title": "Hlášení námořního letectva, Atlantik, 2013", "text": "F/A-18E hodinu sleduje malý bílý letoun; řízení letového provozu nemá radarový ani transpondérový záznam." }
+    ],
+    "limits": "Nové spisy mohou opakovat starší události; deduplikace proto musí proběhnout i zpětně. Popisy nových várek vycházejí z oficiálních anglických anotací katalogu.",
     "filter": "?release=09",
-    "rel": [
-      "pocet",
-      "inst"
-    ]
+    "rel": ["pocet", "inst"]
   }
 ]

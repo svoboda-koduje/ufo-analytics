@@ -22,6 +22,7 @@ const topics = [
   "Nejnovější várka",
 ];
 const initial = () => Object.fromEntries(new URLSearchParams(location.search));
+const usNames = new Set(["usa", "spojene staty", "spojene staty americke"]);
 const uniq = (d, k) =>
   Array.from(new Set<string>(d.map((r) => r[k]).filter(Boolean))).sort();
 const copy = (t) =>
@@ -261,6 +262,12 @@ export default function App() {
   }
   const [matches, M] = useState<string[]>([]),
     [counts, K] = useState<any[]>([]);
+  const search = fold(s.q).trim();
+  const exactCodeMatches = search
+    ? rows.filter((row) => fold(row.code).trim() === search || fold(row.id) === search)
+    : [];
+  const hasExactCode = exactCodeMatches.length > 0;
+  const exactIds = new Set(exactCodeMatches.map((row) => row.id));
   useEffect(() => {
     if (base)
       fetch(base + "/rest/v1/rpc/archive_counts", {
@@ -273,7 +280,7 @@ export default function App() {
   }, []);
   useEffect(() => {
     M([]);
-    if (!s.q) return;
+    if (!search || hasExactCode) return;
     let ok = true;
     const id = setTimeout(async () => {
       try {
@@ -281,11 +288,11 @@ export default function App() {
           ? await fetch(base + "/rest/v1/rpc/archive_search", {
               method: "POST",
               headers: { apikey: key!, "Content-Type": "application/json" },
-              body: JSON.stringify({ term: s.q }),
+              body: JSON.stringify({ term: s.q.trim() }),
             }).then((r) => r.json())
           : await read("search").then((d) =>
               rows
-                .filter((r) => fold(d[r.i]).includes(fold(s.q)))
+                .filter((r) => fold(d[r.i]).includes(search))
                 .map((r) => r.id),
             );
         if (ok && Array.isArray(ids)) M(ids);
@@ -297,7 +304,7 @@ export default function App() {
       ok = false;
       clearTimeout(id);
     };
-  }, [s.q, rows]);
+  }, [s.q, search, hasExactCode, rows]);
   const view = s.view || "split",
     en = s.lang === "en",
     latest = uniq(rows, "release").at(-1),
@@ -407,12 +414,14 @@ export default function App() {
       ["kind", "release", "agency", "dateKind"].every(
         (k) => !s[k] || x[k] === s[k],
       ) &&
-      (!s.q ||
-        matches.includes(x.id) ||
-        fold([x.title, x.en, x.id, x.place, x.country]).includes(fold(s.q))) &&
+      (!search ||
+        (hasExactCode
+          ? exactIds.has(x.id)
+          : matches.includes(x.id) ||
+            fold([x.title, x.en, x.id, x.place, x.country]).includes(search))) &&
       (!s.country ||
         (s.country === "!USA"
-          ? x.country && x.country !== "Spojené státy americké"
+          ? x.country && !usNames.has(fold(x.country).trim())
           : x.country === s.country)) &&
       (!s.analysis || !!x.analysis === (s.analysis === "ano")) &&
       (!s.status ||
@@ -474,7 +483,7 @@ export default function App() {
     });
   const switchTo = (v) => {
     if (modes[v]) localStorage.view = v;
-    set({ view: v, doc: null, from: null, tab: null, page: null });
+    set({ view: v, doc: null, from: null, asset: null, find: null, hit: null, tab: null, page: null, question: null, zprava: null });
   };
   const detail = !x ? (
     <button onClick={back}>Spis se nepodařilo najít · Zpět</button>
@@ -525,7 +534,7 @@ export default function App() {
       <header className="archive-header">
         <a className="archive-brand" href="/">
           <img src="/logo.svg" alt="" width={49} height={49} />
-          <span><strong>UAP</strong> <span className="archive-brand-sub">· {lang("Český archiv pramenů", "Czech source archive")}</span></span>
+          <span><strong>UAP</strong> <span className="archive-brand-sub">- {lang("analýza dat zveřejněných z vládního webu USA war.gov/UFO", "analysis of data published by the U.S. government at war.gov/UFO")}</span></span>
         </a>
         <nav aria-label={lang("Hlavní navigace", "Main navigation")}>
           {Object.entries(

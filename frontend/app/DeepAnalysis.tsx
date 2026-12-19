@@ -352,7 +352,8 @@ export default function DeepAnalysis({
     // ?zprava=vse připraví celou zprávu rovnou k tisku (odkaz ke sdílení).
     if (new URLSearchParams(location.search).get("zprava") === "vse") {
       setSaved(cards.map((card) => card.id));
-      setReport("ready");
+      reportDialog.current?.showModal();
+      setReport("preparing");
     }
   }, []);
 

@@ -6,6 +6,7 @@ server {
  gzip_types application/javascript text/css application/json image/svg+xml;
  absolute_redirect off;
  location ~ ^/badatelna/?$ { return 308 /$is_args$args; }
+ location ~ ^/hloubkova-analyza/?$ { try_files /hloubkova-analyza.html =404; add_header Cache-Control "no-cache"; }
  location /_next/static/ { add_header Cache-Control "public, max-age=31536000, immutable"; }
  location / { try_files $uri $uri/ $uri.html =404; add_header Cache-Control "no-cache"; }
 }
